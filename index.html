@@ -322,20 +322,11 @@
     .hero-sub { max-width: 27em; margin: 2rem 0 2.6rem; color: var(--muted); font-size: 1.25rem; line-height: 1.6; }
     .hero-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2.2rem; }
     .hero-photo { position: relative; }
-    .hero-photo > img:first-child { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 82% 30%; }
+    .hero-photo > img:first-child { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 82% 12%; }
     /* Keeps the menu readable over the photo */
     .hero-photo::before {
       content: ''; position: absolute; inset: 0 0 auto; height: 190px; z-index: 1; pointer-events: none;
       background: linear-gradient(rgba(23, 18, 16, 0.78), rgba(23, 18, 16, 0.5) 45%, rgba(23, 18, 16, 0));
-    }
-    .hero-detail {
-      position: absolute; bottom: clamp(2rem, 7vh, 5rem); inset-inline-start: 0; z-index: 1;
-      width: clamp(150px, 17vw, 290px); aspect-ratio: 4 / 5; transform: translateX(50%);
-      object-fit: cover;
-    }
-    @media (prefers-reduced-motion: no-preference) {
-      .hero-detail { animation: uncover 1.1s cubic-bezier(0.2, 0.7, 0.1, 1) 0.25s both; }
-      @keyframes uncover { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
     }
     @media (max-width: 800px) {
       .hero { display: flex; flex-direction: column; justify-content: flex-end; min-height: 100svh; }
@@ -345,7 +336,6 @@
         content: ''; position: absolute; inset: 0;
         background: linear-gradient(to top, var(--velvet) 26%, rgba(23,18,16,0.72) 46%, rgba(23,18,16,0) 68%);
       }
-      .hero-detail { display: none; }
       .hero-text { position: relative; z-index: 1; align-self: stretch; padding: 0 var(--gutter) 2.2rem; }
       .hero h1 { font-size: min(17vw, 5rem); }
       .hero-sub { margin: 1rem 0 1.5rem; font-size: 1.1rem; }
@@ -789,7 +779,6 @@
     </div>
     <div class="hero-photo">
       <img src="images/portfolio-earring-model.jpg" srcset="images/web/portfolio-earring-model-480.webp 480w, images/web/portfolio-earring-model-640.webp 640w, images/web/portfolio-earring-model-900.webp 900w" sizes="(max-width: 800px) 100vw, 48vw" alt="אישה עונדת עגיל טיפה משובץ יהלומים" width="900" height="1200" fetchpriority="high" decoding="async" />
-      <img class="hero-detail" src="images/ring-oval.jpg" srcset="images/web/ring-oval-480.webp 480w, images/web/ring-oval-640.webp 640w, images/web/ring-oval-800.webp 800w" sizes="17vw" alt="טבעת זהב עם יהלום אובל על בד סאטן" width="800" height="792" loading="lazy" decoding="async" />
     </div>
   </section>
 
