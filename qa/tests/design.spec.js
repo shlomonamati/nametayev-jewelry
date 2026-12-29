@@ -19,6 +19,7 @@ test('the form messages and the pop-up form are readable', async ({ page }) => {
     el.querySelectorAll('.success-msg').forEach(e => { e.style.display = 'block'; e.textContent = 'תודה'; });
     el.querySelectorAll('.submit-error').forEach(e => { e.hidden = false; });
   });
+  await page.click('#form-toggle');
   await showMessages('#contact-form');
   expect(await contrast('#contact')).toEqual([]);
   await page.locator('.hero-cta .btn-primary').click();

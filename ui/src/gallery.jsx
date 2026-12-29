@@ -98,6 +98,7 @@ function Gallery({ pieces }) {
   function finalFocus() {
     if (!goingToForm.current) return true;
     const first = document.getElementById('cf-first');
+    window.showContactForm?.();
     document.getElementById('contact-form')?.classList.remove('sent');
     document.getElementById('contact-form')?.scrollIntoView({ block: 'start' });
     return first ?? true;

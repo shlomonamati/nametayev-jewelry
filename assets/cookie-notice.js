@@ -15,6 +15,8 @@
     'background:#221b18;color:#f3eeea;border-radius:2px;' +
     'box-shadow:0 8px 32px rgba(0,0,0,.35);font-family:Assistant,Heebo,sans-serif;font-size:1rem;line-height:1.6}' +
     '.ck-notice[hidden]{display:none}' +
+    /* Never covers the form or its button while someone is filling it in */
+    'body:has(#contact-form:focus-within) .ck-notice{visibility:hidden}' +
     '.ck-notice h2{margin:0 0 6px;font:400 1.6rem/1.15 Bellefair,"Frank Ruhl Libre",serif;color:inherit}' +
     '.ck-notice p{margin:0 0 10px;color:inherit}' +
     '.ck-notice ul{margin:0 0 12px;padding:0 18px 0 0;list-style:disc}' +
