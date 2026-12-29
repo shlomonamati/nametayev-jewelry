@@ -5,3 +5,4 @@ supabase/
 .env.example
 ORCHESTRATOR.md
 CLAUDE.md
+ui/

@@ -1,0 +1,84 @@
+/* Interactive gallery. Tokens (--gold, --focus-ring...) come from index.html */
+#gallery ul.portfolio-grid { list-style: none; padding: 0; }
+#gallery button.portfolio-item {
+  display: block; width: 100%; padding: 0; border: 0; font: inherit; text-align: start;
+}
+#gallery .portfolio-overlay > span { display: block; }
+
+.gallery-filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; }
+.gallery-filter {
+  min-height: 44px; padding: 0.5rem 1.25rem; border: 1px solid #b9a77f; border-radius: 50px;
+  background: transparent; color: #3b3223; font: 500 0.95rem 'Heebo', sans-serif; cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+.gallery-filter:hover { background: #ebe0cc; }
+.gallery-filter[data-pressed] { background: #1a1a1a; border-color: #1a1a1a; color: #fff; }
+.gallery-filter:focus-visible,
+#gallery .portfolio-item:focus-visible { outline: 3px solid #7d6226; outline-offset: 3px; }
+.gallery-status { margin: 0.9rem 0 1.6rem; text-align: center; color: #5f5545; font-size: 0.9rem; }
+
+.piece-backdrop {
+  position: fixed; inset: 0; z-index: 500; background: rgba(8, 7, 5, 0.82);
+  transition: opacity 0.2s;
+}
+.piece {
+  position: fixed; inset: 0; z-index: 501; margin: auto; box-sizing: border-box;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  width: min(920px, calc(100vw - 48px)); height: min(613px, calc(100dvh - 48px));
+  background: #F7F1E8; color: #1a1a1a; border-radius: 12px; overflow: hidden;
+  font-family: 'Heebo', sans-serif; cursor: auto; transition: opacity 0.2s, transform 0.2s;
+}
+.piece:focus { outline: none; }
+.piece-backdrop[data-starting-style], .piece-backdrop[data-ending-style],
+.piece[data-starting-style], .piece[data-ending-style] { opacity: 0; }
+.piece[data-starting-style], .piece[data-ending-style] { transform: translateY(12px); }
+
+.piece-photo { position: relative; min-height: 0; background: #e8e0d4; }
+.piece-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.piece-nav, .piece-close {
+  position: absolute; display: grid; place-items: center; width: 44px; height: 44px; padding: 0;
+  border: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.94); color: #1a1a1a; cursor: pointer;
+}
+.piece-nav { top: calc(50% - 22px); }
+.piece-prev { right: 12px; }
+.piece-next { left: 12px; }
+.piece-close { top: 12px; left: 12px; }
+.piece-nav:hover, .piece-close:hover { background: #fff; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25); }
+
+.piece-info { display: flex; flex-direction: column; justify-content: center; gap: 0.8rem; padding: 2.5rem; overflow-y: auto; }
+.piece-name { margin: 0; font: 700 2rem/1.2 'Frank Ruhl Libre', 'Heebo', serif; }
+.piece-spec { margin: 0.4rem 0 0; font-size: 1.05rem; color: #4d4436; }
+.piece-note { margin: 0 0 0.8rem; color: #5f5545; line-height: 1.7; }
+.piece-whatsapp, .piece-form {
+  display: grid; place-items: center; min-height: 48px; padding: 0.6rem 1.2rem; box-sizing: border-box;
+  border-radius: 50px; font: 700 1rem 'Heebo', sans-serif; text-align: center; text-decoration: none; cursor: pointer;
+}
+.piece-whatsapp { background: #1a1a1a; color: #fff; }
+.piece-whatsapp:hover { background: #3b3223; }
+.piece-form { border: 1px solid #1a1a1a; background: transparent; color: #1a1a1a; }
+.piece-form:hover { background: #ebe0cc; }
+.piece :focus-visible { outline: 3px solid #7d6226; outline-offset: 2px; }
+
+/* The floating buttons would cover the dialog's own actions */
+body:has(.piece) :is(.whatsapp-btn, .aw-trigger) { visibility: hidden; }
+
+@media (max-width: 700px) {
+  .piece {
+    inset: auto 0 0; margin: 0; width: 100%; height: auto; max-height: 94dvh;
+    grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; border-radius: 16px 16px 0 0;
+  }
+  .piece-photo { height: 50dvh; }
+  .piece-info { padding: 1.25rem 1.25rem calc(1.25rem + env(safe-area-inset-bottom)); gap: 0.6rem; }
+  .piece-name { font-size: 1.6rem; }
+  .piece-note { margin-bottom: 0.4rem; }
+  .piece[data-starting-style], .piece[data-ending-style] { transform: translateY(40px); }
+}
+/* Two narrow columns: keep the text compact so it stays off the jewelry */
+@media (max-width: 480px) {
+  #gallery .portfolio-grid { gap: 0.8rem; }
+  #gallery .portfolio-overlay { padding: 0.8rem; background: linear-gradient(to top, rgba(10, 8, 5, 0.85) 0%, transparent 38%); }
+  #gallery .portfolio-overlay-name { margin: 0 0 0.15rem; font-size: 0.9rem; line-height: 1.3; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .piece, .piece-backdrop, .gallery-filter { transition: none; }
+}
