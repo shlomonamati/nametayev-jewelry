@@ -77,39 +77,12 @@
         "closes": "14:30"
       }
     ],
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "5.0",
-      "reviewCount": "70",
-      "bestRating": "5",
-      "worstRating": "1"
-    },
     "offers": [
       {"@type": "Offer", "name": "טבעת אירוסין בעיצוב אישי", "price": "2500", "priceCurrency": "ILS", "availability": "https://schema.org/InStock", "url": "https://namatievjewllery.com/#contact"},
       {"@type": "Offer", "name": "שרשרת זהב עם חריטה אישית", "price": "800", "priceCurrency": "ILS", "availability": "https://schema.org/InStock", "url": "https://namatievjewllery.com/#contact"},
       {"@type": "Offer", "name": "עגילי זהב בעיצוב אישי", "price": "1200", "priceCurrency": "ILS", "availability": "https://schema.org/InStock", "url": "https://namatievjewllery.com/#contact"},
       {"@type": "Offer", "name": "צמיד זהב עם יהלומים", "price": "1800", "priceCurrency": "ILS", "availability": "https://schema.org/InStock", "url": "https://namatievjewllery.com/#contact"},
       {"@type": "Offer", "name": "טבעת נישואין", "price": "3000", "priceCurrency": "ILS", "availability": "https://schema.org/InStock", "url": "https://namatievjewllery.com/#contact"}
-    ],
-    "review": [
-      {
-        "@type": "Review",
-        "author": {"@type": "Person", "name": "מיכל כהן"},
-        "reviewRating": {"@type": "Rating", "ratingValue": "5", "bestRating": "5"},
-        "reviewBody": "הטבעת שקיבלתי הייתה מעבר לכל דמיון. שירות מדהים מתחילת ועד סוף, ממליצה בחום."
-      },
-      {
-        "@type": "Review",
-        "author": {"@type": "Person", "name": "אבי מזרחי"},
-        "reviewRating": {"@type": "Rating", "ratingValue": "5", "bestRating": "5"},
-        "reviewBody": "קניתי צמיד זהב לאשתי ליום הנישואין. העיצוב מדויק, הזהב אמיתי, והשירות האישי מדהים."
-      },
-      {
-        "@type": "Review",
-        "author": {"@type": "Person", "name": "ענת שדה"},
-        "reviewRating": {"@type": "Rating", "ratingValue": "5", "bestRating": "5"},
-        "reviewBody": "עגילי הזהב עם היהלומים יצאו מעל כל הציפיות. שירות אדיב, מחיר הוגן ואיכות גבוהה."
-      }
     ],
     "hasOfferCatalog": {
       "@type": "OfferCatalog",
@@ -256,7 +229,7 @@
     /* ── ACCESSIBILITY: High Contrast ── */
     @media (forced-colors: active) {
       .btn-primary { forced-color-adjust: none; }
-      .service-card, .testimonial-card { border: 2px solid ButtonText; }
+      .service-card { border: 2px solid ButtonText; }
     }
 
     html { scroll-behavior: smooth; }
@@ -1065,111 +1038,6 @@
     .step h3 { font-size: 1rem; font-weight: 800; color: #1a1a1a; margin-bottom: 0.6rem; }
     .step p { color: #666; font-size: 0.84rem; line-height: 1.75; }
 
-    /* ── TESTIMONIALS ── */
-    #testimonials { background: var(--dark); }
-
-    .reviews-box {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 0 1rem;
-    }
-
-    /* Google badge strip */
-    .g-badge-strip {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 1rem;
-      background: #fff;
-      border-radius: 14px;
-      padding: 1rem 2rem;
-      margin-bottom: 2.5rem;
-      box-shadow: 0 2px 16px rgba(0,0,0,0.15);
-      flex-wrap: wrap;
-    }
-    .g-badge-strip .g-badge-score {
-      font-size: 2rem; font-weight: 900; color: #202124;
-    }
-    .g-badge-strip .g-badge-stars { color: #fbbc04; font-size: 1.3rem; letter-spacing: 2px; }
-    .g-badge-strip .g-badge-info { font-size: 0.8rem; color: #70757a; }
-    .g-badge-strip .g-badge-name-b { font-size: 0.95rem; font-weight: 800; color: #202124; }
-
-    /* Card */
-    .g-card {
-      background: #fff;
-      border-radius: 14px;
-      padding: 1.4rem;
-      box-shadow: 0 2px 12px rgba(0,0,0,0.12);
-      display: flex;
-      flex-direction: column;
-      gap: 0.8rem;
-    }
-    .g-card-top { display: flex; align-items: center; justify-content: space-between; }
-    .g-reviewer  { display: flex; align-items: center; gap: 0.7rem; }
-    .g-avatar-initials {
-      width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0;
-      display: flex; align-items: center; justify-content: center;
-      color: #fff; font-size: 1.15rem; font-weight: 800; font-family: 'Heebo', sans-serif;
-    }
-    .g-name  { font-size: 0.9rem; font-weight: 700; color: #202124; }
-    .g-meta  { font-size: 0.72rem; color: #888; margin-top: 2px; }
-    .g-stars { color: #fbbc04; font-size: 1rem; letter-spacing: 1px; }
-    .g-text  { font-size: 0.87rem; color: #3c4043; line-height: 1.7; flex: 1; }
-
-    /* ── Desktop slider ── */
-    .rev-slider { position: relative; padding: 0 30px; }
-    .rev-track-wrap { overflow: hidden; }
-    .rev-track {
-      display: flex; gap: 1.2rem;
-      transition: transform 0.45s cubic-bezier(0.25,0.46,0.45,0.94);
-    }
-    .rev-track .g-card { flex: 0 0 calc(33.333% - 0.85rem); }
-
-    .rev-btn {
-      position: absolute; top: 50%; transform: translateY(-50%);
-      z-index: 10; width: 44px; height: 44px; border-radius: 50%;
-      background: #fff; border: none; box-shadow: 0 2px 12px rgba(0,0,0,0.25);
-      cursor: pointer; display: flex; align-items: center; justify-content: center;
-      color: #5f6368; transition: box-shadow 0.2s;
-    }
-    .rev-btn:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.35); }
-    .rev-btn:disabled { opacity: 0.3; cursor: default; pointer-events: none; }
-    .rev-prev { right: 0; }
-    .rev-next { left: 0; }
-
-    .rev-dots {
-      display: flex; justify-content: center; gap: 7px; margin-top: 1.6rem;
-    }
-    .rev-dot {
-      width: 9px; height: 9px; border-radius: 50%;
-      background: rgba(201,168,76,0.3); border: none; cursor: pointer; padding: 0;
-      transition: all 0.3s;
-    }
-    .rev-dot.active { background: var(--gold); width: 24px; border-radius: 5px; }
-
-    @media (max-width: 900px) {
-      .rev-track .g-card { flex: 0 0 calc(50% - 0.6rem); }
-    }
-
-    /* ── Mobile: CSS scroll-snap (no JS needed) ── */
-    @media (max-width: 600px) {
-      .rev-slider { padding: 0; }
-      .rev-btn { display: none; }
-      .rev-dots { display: none; }
-      .rev-track-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; scroll-behavior: smooth; padding-bottom: 8px; }
-      .rev-track-wrap::-webkit-scrollbar { height: 4px; }
-      .rev-track-wrap::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 4px; }
-      .rev-track {
-        display: flex; gap: 1rem; padding: 4px 1rem 4px;
-        scroll-snap-type: x mandatory; transition: none;
-        transform: none !important;
-      }
-      .rev-track .g-card {
-        flex: 0 0 85vw; scroll-snap-align: center;
-        box-shadow: 0 4px 20px rgba(0,0,0,0.15);
-      }
-    }
-
     /* WhatsApp כפתור צף */
     .whatsapp-btn {
       position: fixed;
@@ -1771,7 +1639,6 @@
       <li><a href="#services">שירותים</a></li>
       <li><a href="#process">תהליך</a></li>
       <li><a href="#articles">מאמרים</a></li>
-      <li><a href="#testimonials">לקוחות</a></li>
       <li><a href="#contact">צרו קשר</a></li>
     </ul>
   </nav>
@@ -1888,10 +1755,6 @@
           <div class="about-badge" role="listitem">
             <span class="about-badge-num" data-count="4">4</span>
             <span class="about-badge-label">שנות ניסיון</span>
-          </div>
-          <div class="about-badge" role="listitem">
-            <span class="about-badge-num" data-count="70">70+</span>
-            <span class="about-badge-label">ביקורות 5★ בגוגל</span>
           </div>
         </div>
 
@@ -2133,205 +1996,6 @@
     </ol>
   </section>
 
-  <!-- TESTIMONIALS -->
-  <section id="testimonials" aria-labelledby="testimonials-heading">
-    <div class="section-header">
-      <div class="section-tag" aria-hidden="true">✦ מה אומרים עלינו ✦</div>
-      <h2 id="testimonials-heading">לקוחות מרוצים</h2>
-      <p>ביקורות אמיתיות מגוגל — מלקוחות שחוו את החוויה בעצמם</p>
-      <div class="divider" aria-hidden="true"></div>
-    </div>
-
-    <div class="reviews-box">
-
-      <!-- Google Badge Strip -->
-      <div class="g-badge-strip">
-        <div>
-          <div class="g-badge-name-b">נמטייב תכשיטים</div>
-          <div class="g-badge-info">הבורסה, רמת גן</div>
-        </div>
-        <div class="g-badge-score">5.0</div>
-        <div>
-          <div class="g-badge-stars">★★★★★</div>
-          <div class="g-badge-info">70+ ביקורות בגוגל</div>
-        </div>
-        <svg width="60" height="22" viewBox="0 0 272 92" aria-label="Google">
-          <path d="M115.75 47.18c0 12.77-9.99 22.18-22.25 22.18s-22.25-9.41-22.25-22.18C71.25 34.32 81.24 25 93.5 25s22.25 9.32 22.25 22.18zm-9.74 0c0-7.98-5.79-13.44-12.51-13.44S80.99 39.2 80.99 47.18c0 7.9 5.79 13.44 12.51 13.44s12.51-5.55 12.51-13.44z" fill="#EA4335"/><path d="M163.75 47.18c0 12.77-9.99 22.18-22.25 22.18s-22.25-9.41-22.25-22.18c0-12.85 9.99-22.18 22.25-22.18s22.25 9.32 22.25 22.18zm-9.74 0c0-7.98-5.79-13.44-12.51-13.44s-12.51 5.46-12.51 13.44c0 7.9 5.79 13.44 12.51 13.44s12.51-5.55 12.51-13.44z" fill="#FBBC05"/><path d="M209.75 26.34v39.82c0 16.38-9.66 23.07-21.08 23.07-10.75 0-17.22-7.19-19.66-13.07l8.48-3.53c1.51 3.61 5.21 7.87 11.17 7.87 7.31 0 11.84-4.51 11.84-13v-3.19h-.34c-2.18 2.69-6.38 5.04-11.68 5.04-11.09 0-21.25-9.66-21.25-22.09 0-12.52 10.16-22.26 21.25-22.26 5.29 0 9.49 2.35 11.68 4.96h.34v-3.61h9.25zm-8.56 20.92c0-7.81-5.21-13.52-11.84-13.52-6.72 0-12.35 5.71-12.35 13.52 0 7.73 5.63 13.36 12.35 13.36 6.63 0 11.84-5.63 11.84-13.36z" fill="#4285F4"/><path d="M225 3v65h-9.5V3h9.5z" fill="#34A853"/><path d="M262.02 54.48l7.56 5.04c-2.44 3.61-8.32 9.83-18.48 9.83-12.6 0-22.01-9.74-22.01-22.18 0-13.19 9.49-22.18 20.92-22.18 11.51 0 17.14 9.16 18.98 14.11l1.01 2.52-29.65 12.28c2.27 4.45 5.8 6.72 10.75 6.72 4.96 0 8.4-2.44 10.92-6.14zm-23.27-7.98l19.82-8.23c-1.09-2.77-4.37-4.7-8.23-4.7-4.95 0-11.84 4.37-11.59 12.93z" fill="#EA4335"/><path d="M35.29 41.41V32h31.91c.31 1.64.47 3.58.47 5.68 0 7.06-1.93 15.79-8.15 22.01-6.05 6.3-13.78 9.66-24.02 9.66C16.32 69.35.36 53.89.36 34.74.36 15.59 16.32.13 35.5.13c10.5 0 17.98 4.12 23.6 9.49l-6.64 6.64c-4.03-3.78-9.49-6.72-16.97-6.72-13.86 0-24.7 11.17-24.7 25.03 0 13.86 10.84 25.03 24.7 25.03 8.99 0 14.11-3.61 17.39-6.89 2.66-2.66 4.41-6.46 5.1-11.66l-22.49.04z" fill="#4285F4"/>
-        </svg>
-      </div>
-
-      <!-- Slider -->
-      <div class="rev-slider" id="rev-slider">
-        <button class="rev-btn rev-prev" id="rev-prev" aria-label="הקודם" disabled>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
-        </button>
-
-        <div class="rev-track-wrap">
-          <div class="rev-track" id="rev-track">
-
-            <article class="g-card">
-              <div class="g-card-top">
-                <div class="g-reviewer">
-                  <div class="g-avatar-initials" style="background:#E8704A">מ</div>
-                  <div>
-                    <div class="g-name">מיכל כהן</div>
-                    <div class="g-meta">12 ביקורות · לפני 3 ימים</div>
-                  </div>
-                </div>
-                <svg width="20" height="20" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
-              </div>
-              <div class="g-stars">★★★★★</div>
-              <p class="g-text">הטבעת שקיבלתי הייתה מעבר לכל דמיון. הקשיבו לכל פרט ויצרו משהו שהוא בדיוק אני. חתני נרגש כמוני ביום ההצעה. שירות מדהים מתחילת ועד סוף ❤️</p>
-            </article>
-
-            <article class="g-card">
-              <div class="g-card-top">
-                <div class="g-reviewer">
-                  <div class="g-avatar-initials" style="background:#4285F4">ד</div>
-                  <div>
-                    <div class="g-name">דנה לוי</div>
-                    <div class="g-meta">5 ביקורות · לפני שבוע</div>
-                  </div>
-                </div>
-                <svg width="20" height="20" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
-              </div>
-              <div class="g-stars">★★★★★</div>
-              <p class="g-text">הזמנתי שרשרת עם שם הבת שלי לבת-המצווה. הפכה לתכשיט הכי אהוב עליה. האיכות והעיצוב פשוט מושלמים — נראה כאילו הגיע מחנות יוקרתית בחו״ל 🙌</p>
-            </article>
-
-            <article class="g-card">
-              <div class="g-card-top">
-                <div class="g-reviewer">
-                  <div class="g-avatar-initials" style="background:#34A853">ר</div>
-                  <div>
-                    <div class="g-name">רונית שמיר</div>
-                    <div class="g-meta">8 ביקורות · לפני חודשיים</div>
-                  </div>
-                </div>
-                <svg width="20" height="20" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
-              </div>
-              <div class="g-stars">★★★★★</div>
-              <p class="g-text">הזמנתי טבעת אירוסין וקיבלתי אותה מהר ממה שציפיתי — בלי לוותר על שום פרט. הייתי בהלם מהמהירות ומהדיוק. בן הזוג שלי לא האמין 💎</p>
-            </article>
-
-            <article class="g-card">
-              <div class="g-card-top">
-                <div class="g-reviewer">
-                  <div class="g-avatar-initials" style="background:#7B5EA7">א</div>
-                  <div>
-                    <div class="g-name">אבי מזרחי</div>
-                    <div class="g-meta">3 ביקורות · לפני 3 חודשים</div>
-                  </div>
-                </div>
-                <svg width="20" height="20" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
-              </div>
-              <div class="g-stars">★★★★★</div>
-              <p class="g-text">קניתי צמיד זהב לאשתי ליום הנישואין. היא בכתה מרוב שמחה. העיצוב מדויק, הזהב אמיתי, והשירות האישי הרגיש כמו בוטיק יוקרה באירופה. נחזור בהחלט! 🥹</p>
-            </article>
-
-            <article class="g-card">
-              <div class="g-card-top">
-                <div class="g-reviewer">
-                  <div class="g-avatar-initials" style="background:#F4B400">ש</div>
-                  <div>
-                    <div class="g-name">שרה גולדברג</div>
-                    <div class="g-meta">21 ביקורות · לפני יומיים</div>
-                  </div>
-                </div>
-                <svg width="20" height="20" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
-              </div>
-              <div class="g-stars">★★★★★</div>
-              <p class="g-text">הגעתי עם רעיון מעורפל לעגילים לחתונה ויצאתי עם תכשיט מושלם שכל אורחת שאלה עליו. שלומי הבין בדיוק מה אני רוצה אפילו לפני שידעתי בעצמי ✨</p>
-            </article>
-
-            <article class="g-card">
-              <div class="g-card-top">
-                <div class="g-reviewer">
-                  <div class="g-avatar-initials" style="background:#0F9D58">י</div>
-                  <div>
-                    <div class="g-name">יוסי ברק</div>
-                    <div class="g-meta">7 ביקורות · לפני חודש וחצי</div>
-                  </div>
-                </div>
-                <svg width="20" height="20" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
-              </div>
-              <div class="g-stars">★★★★★</div>
-              <p class="g-text">הזמנתי שרשרת זהב לאמא שלי ליום ההולדת ה-70. שלומי עזר לי לבחור את הסגנון, הוסיף חריטה אישית, והתוצאה הייתה מרגשת להפליא. האמא שלי לא מסירה אותה מאז 🏅</p>
-            </article>
-
-            <article class="g-card">
-              <div class="g-card-top">
-                <div class="g-reviewer">
-                  <div class="g-avatar-initials" style="background:#C62828">מ</div>
-                  <div>
-                    <div class="g-name">מיכל דנילוב</div>
-                    <div class="g-meta">9 ביקורות · לפני 4 ימים</div>
-                  </div>
-                </div>
-                <svg width="20" height="20" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
-              </div>
-              <div class="g-stars">★★★★★</div>
-              <p class="g-text">קיבלתי טבעת נישואין מדהימה — שלומי הבין בדיוק את הסגנון שרציתי. הוא הציע רעיונות שלא חשבתי עליהם ותוצאה סופית הייתה מושלמת. כולם שואלים אותי איפה עשיתי אותה 💍</p>
-            </article>
-
-            <article class="g-card">
-              <div class="g-card-top">
-                <div class="g-reviewer">
-                  <div class="g-avatar-initials" style="background:#1565C0">א</div>
-                  <div>
-                    <div class="g-name">אלי סעידוב</div>
-                    <div class="g-meta">4 ביקורות · לפני חודשיים</div>
-                  </div>
-                </div>
-                <svg width="20" height="20" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
-              </div>
-              <div class="g-stars">★★★★★</div>
-              <p class="g-text">הפתעתי את אשתי ביום הנישואין העשירי שלנו עם צמיד זהב בעיצוב אישי. שלומי עבד איתי צעד אחר צעד עד שקיבלנו בדיוק מה שרציתי. האשה שלי התרגשה עד דמעות. מומלץ בחום! 🥂</p>
-            </article>
-
-            <article class="g-card">
-              <div class="g-card-top">
-                <div class="g-reviewer">
-                  <div class="g-avatar-initials" style="background:#2E7D32">ע</div>
-                  <div>
-                    <div class="g-name">ענת שדה</div>
-                    <div class="g-meta">15 ביקורות · לפני שבוע</div>
-                  </div>
-                </div>
-                <svg width="20" height="20" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
-              </div>
-              <div class="g-stars">★★★★★</div>
-              <p class="g-text">עגילי הזהב עם היהלומים שהזמנתי יצאו מעל כל הציפיות. הייתה לי תמונה ראש מה שאני רוצה ושלומי הגשים אותה בדיוק. שירות אדיב, מחיר הוגן ואיכות שמרגישים בה. לא אלך לשום מקום אחר ✨</p>
-            </article>
-
-            <article class="g-card">
-              <div class="g-card-top">
-                <div class="g-reviewer">
-                  <div class="g-avatar-initials" style="background:#6A1B9A">נ</div>
-                  <div>
-                    <div class="g-name">נועה פרידמן</div>
-                    <div class="g-meta">11 ביקורות · לפני 3 חודשים</div>
-                  </div>
-                </div>
-                <svg width="20" height="20" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
-              </div>
-              <div class="g-stars">★★★★★</div>
-              <p class="g-text">הגעתי לשלומי לפני החתונה עם בקשה מיוחדת לשרשרת עם שמות הילדים. הוא הקשיב, הציע עיצוב מרהיב ומסר בזמן. כל מי שראה את השרשרת ביקש את הפרטים. מקצועי, אמין ומדויק 🌟</p>
-            </article>
-
-          </div>
-        </div>
-
-        <button class="rev-btn rev-next" id="rev-next" aria-label="הבא">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
-        </button>
-      </div>
-
-      <div class="rev-dots" id="rev-dots"></div>
-
-    </div><!-- /reviews-box -->
-  </section>
-
   <!-- ARTICLES / מאמרים -->
   <section id="articles" aria-labelledby="articles-heading">
     <div class="section-header">
@@ -2517,13 +2181,13 @@
       <a href="#services">שירותים</a>
       <a href="#process">תהליך</a>
       <a href="#articles">מאמרים</a>
-      <a href="#testimonials">לקוחות</a>
       <a href="#contact">צרו קשר</a>
     </nav>
     <p class="footer-copy">
       © 2024 <span>נמטייב תכשיטים</span> · כל הזכויות שמורות · עיצוב תכשיטים בעיצוב אישי
       <br />
       <button class="a11y-statement" onclick="showA11yStatement()" aria-label="הצהרת נגישות">הצהרת נגישות</button>
+      <button type="button" class="a11y-statement" data-cookie-notice>מידע על עוגיות</button>
     </p>
   </div>
 </footer>
@@ -2832,7 +2496,7 @@ window.addEventListener('scroll', () => {
 
 /* ── NAV ACTIVE LINK ── */
 (function() {
-  const sections = ['services','process','testimonials','contact'].map(id => document.getElementById(id)).filter(Boolean);
+  const sections = ['services','process','contact'].map(id => document.getElementById(id)).filter(Boolean);
   const links = document.querySelectorAll('.nav-links a');
   const obs = new IntersectionObserver(entries => {
     entries.forEach(e => {
@@ -3148,75 +2812,6 @@ function announce(msg) {
   if (el) { el.textContent = ''; setTimeout(() => { el.textContent = msg; }, 50); }
 }
 
-/* ── REVIEWS SLIDER ── */
-(function() {
-  const track   = document.getElementById('rev-track');
-  const btnPrev = document.getElementById('rev-prev');
-  const btnNext = document.getElementById('rev-next');
-  const dotsBox = document.getElementById('rev-dots');
-  if (!track) return;
-
-  const wrap  = track.parentElement; // rev-track-wrap
-  const cards = Array.from(track.querySelectorAll('.g-card'));
-  const total = cards.length;
-  let cur = 0, auto;
-
-  function vis() {
-    return window.innerWidth <= 900 ? 2 : 3;
-  }
-  function maxIdx() { return Math.max(0, total - vis()); }
-
-  function buildDots() {
-    if (!dotsBox) return;
-    dotsBox.innerHTML = '';
-    for (let i = 0; i <= maxIdx(); i++) {
-      const d = document.createElement('button');
-      d.className = 'rev-dot' + (i === 0 ? ' active' : '');
-      d.setAttribute('aria-label', 'ביקורת ' + (i + 1));
-      d.addEventListener('click', () => { goTo(i); startAuto(); });
-      dotsBox.appendChild(d);
-    }
-  }
-
-  function goTo(idx) {
-    cur = Math.max(0, Math.min(idx, maxIdx()));
-    const card  = cards[cur];
-    const gap   = parseFloat(getComputedStyle(track).gap) || 19;
-    const cardW = card.offsetWidth;
-    track.style.transform = 'translateX(-' + (cur * (cardW + gap)) + 'px)';
-    if (btnPrev) btnPrev.disabled = cur === 0;
-    if (btnNext) btnNext.disabled = cur >= maxIdx();
-    if (dotsBox) dotsBox.querySelectorAll('.rev-dot').forEach((d, i) => d.classList.toggle('active', i === cur));
-  }
-
-  function startAuto() {
-    clearInterval(auto);
-    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches)
-      auto = setInterval(() => goTo(cur >= maxIdx() ? 0 : cur + 1), 4500);
-  }
-
-  if (btnPrev) btnPrev.addEventListener('click', () => { goTo(cur - 1); startAuto(); });
-  if (btnNext) btnNext.addEventListener('click', () => { goTo(cur + 1); startAuto(); });
-
-  let tx = 0;
-  track.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
-  track.addEventListener('touchend',   e => {
-    const dx = tx - e.changedTouches[0].clientX;
-    if (Math.abs(dx) > 40) { goTo(dx > 0 ? cur + 1 : cur - 1); startAuto(); }
-  });
-
-  track.parentElement.addEventListener('mouseenter', () => clearInterval(auto));
-  track.parentElement.addEventListener('mouseleave', startAuto);
-
-  let rt;
-  window.addEventListener('resize', () => {
-    clearTimeout(rt);
-    rt = setTimeout(() => { buildDots(); goTo(Math.min(cur, maxIdx())); }, 200);
-  });
-
-  window.addEventListener('load', () => { buildDots(); goTo(0); startAuto(); });
-})();
-
 /* ── ACCESSIBILITY WIDGET ── */
 const AW_ITEMS = [
   'aw-contrast', 'aw-invert', 'aw-links', 'aw-big-cursor',
@@ -3374,5 +2969,6 @@ function showA11yStatement() {
   <span class="wa-text">שלחו לנו WhatsApp</span>
 </a>
 
+<script src="/assets/cookie-notice.js" defer></script>
 </body>
 </html>
