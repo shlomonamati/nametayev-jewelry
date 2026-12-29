@@ -12280,6 +12280,8 @@ if (rl) {
 			return {
 				type: e.dataset.type,
 				src: t.getAttribute("src"),
+				srcSet: t.getAttribute("srcset") ?? void 0,
+				sizes: t.getAttribute("sizes") ?? void 0,
 				alt: t.alt,
 				name: e.querySelector(".portfolio-overlay-name").textContent.trim(),
 				spec: e.querySelector(".portfolio-overlay-cat").textContent.trim()
@@ -12289,8 +12291,12 @@ if (rl) {
 	e.length && Ec.createRoot(rl).render(/* @__PURE__ */ B.jsx(sc, {
 		direction: "rtl",
 		children: /* @__PURE__ */ B.jsx(function({ pieces: e }) {
-			let [t, n] = v.useState("all"), [r, i] = v.useState(0), [a, o] = v.useState(!1), s = v.useRef(!1), c = t === "all" ? e : e.filter((e) => e.type === t), l = c[r] ?? c[0], u = (e) => i((t) => (t + e + c.length) % c.length);
-			return /* @__PURE__ */ B.jsxs(B.Fragment, { children: [
+			let [t, n] = v.useState("all"), [r, i] = v.useState(0), [a, o] = v.useState(!1), s = v.useRef(!1), c = v.useRef(null), l = t === "all" ? e : e.filter((e) => e.type === t), u = l[r] ?? l[0], d = (e) => i((t) => (t + e + l.length) % l.length);
+			return v.useEffect(() => {
+				if (!a) return;
+				let e = () => o(!1);
+				return window.openLayer?.(e), () => window.dropLayer?.(e);
+			}, [a]), /* @__PURE__ */ B.jsxs(B.Fragment, { children: [
 				/* @__PURE__ */ B.jsx(Tc, {
 					className: "gallery-filters",
 					"aria-label": "סינון לפי סוג תכשיט",
@@ -12307,11 +12313,11 @@ if (rl) {
 				/* @__PURE__ */ B.jsx("p", {
 					className: "sr-only",
 					role: "status",
-					children: c.length === 1 ? "מוצג תכשיט אחד" : `מוצגים ${c.length} תכשיטים`
+					children: l.length === 1 ? "מוצג תכשיט אחד" : `מוצגים ${l.length} תכשיטים`
 				}),
 				/* @__PURE__ */ B.jsx("ul", {
-					className: t === "all" ? "portfolio-grid" : "portfolio-grid is-filtered",
-					children: c.map((e, t) => /* @__PURE__ */ B.jsx("li", { children: /* @__PURE__ */ B.jsxs("button", {
+					className: "portfolio-grid",
+					children: l.map((e, t) => /* @__PURE__ */ B.jsx("li", { children: /* @__PURE__ */ B.jsxs("button", {
 						type: "button",
 						className: "portfolio-item",
 						"aria-haspopup": "dialog",
@@ -12320,6 +12326,8 @@ if (rl) {
 						}(t),
 						children: [/* @__PURE__ */ B.jsx("img", {
 							src: e.src,
+							srcSet: e.srcSet,
+							sizes: e.sizes,
 							alt: e.alt,
 							width: "900",
 							height: "1200",
@@ -12344,34 +12352,56 @@ if (rl) {
 						className: "piece",
 						dir: "rtl",
 						onKeyDown: function(e) {
-							c.length < 2 || (e.key === "ArrowLeft" && u(1), e.key === "ArrowRight" && u(-1));
+							l.length < 2 || (e.key === "ArrowLeft" && d(1), e.key === "ArrowRight" && d(-1));
 						},
 						finalFocus: function() {
 							if (!s.current) return !0;
 							let e = document.getElementById("cf-first");
-							return document.getElementById("contact-form")?.scrollIntoView({ block: "start" }), e ?? !0;
+							return document.getElementById("contact-form")?.classList.remove("sent"), document.getElementById("contact-form")?.scrollIntoView({ block: "start" }), e ?? !0;
 						},
 						children: [
 							/* @__PURE__ */ B.jsxs("div", {
 								className: "piece-photo",
+								onTouchStart: (e) => {
+									c.current = e.touches.length === 1 ? e.touches[0] : null;
+								},
+								onTouchEnd: function(e) {
+									let t = c.current;
+									if (c.current = null, !t || l.length < 2) return;
+									let n = e.changedTouches[0].clientX - t.clientX, r = e.changedTouches[0].clientY - t.clientY;
+									Math.abs(n) > 45 && Math.abs(n) > 1.5 * Math.abs(r) && d(n > 0 ? 1 : -1);
+								},
 								children: [/* @__PURE__ */ B.jsx("img", {
-									src: l.src,
-									alt: l.alt,
+									src: u.src,
+									srcSet: u.srcSet,
+									sizes: "(max-width: 700px) 100vw, 580px",
+									alt: u.alt,
 									width: "900",
 									height: "1200"
-								}, l.src), c.length > 1 && /* @__PURE__ */ B.jsxs(B.Fragment, { children: [/* @__PURE__ */ B.jsx("button", {
-									type: "button",
-									className: "piece-nav piece-prev",
-									onClick: () => u(-1),
-									"aria-label": "התכשיט הקודם",
-									children: /* @__PURE__ */ B.jsx(nl, { points: "9 18 15 12 9 6" })
-								}), /* @__PURE__ */ B.jsx("button", {
-									type: "button",
-									className: "piece-nav piece-next",
-									onClick: () => u(1),
-									"aria-label": "התכשיט הבא",
-									children: /* @__PURE__ */ B.jsx(nl, { points: "15 18 9 12 15 6" })
-								})] })]
+								}, u.src), l.length > 1 && /* @__PURE__ */ B.jsxs(B.Fragment, { children: [
+									/* @__PURE__ */ B.jsx("button", {
+										type: "button",
+										className: "piece-nav piece-prev",
+										onClick: () => d(-1),
+										"aria-label": "התכשיט הקודם",
+										children: /* @__PURE__ */ B.jsx(nl, { points: "9 18 15 12 9 6" })
+									}),
+									/* @__PURE__ */ B.jsx("button", {
+										type: "button",
+										className: "piece-nav piece-next",
+										onClick: () => d(1),
+										"aria-label": "התכשיט הבא",
+										children: /* @__PURE__ */ B.jsx(nl, { points: "15 18 9 12 15 6" })
+									}),
+									/* @__PURE__ */ B.jsxs("span", {
+										className: "piece-count",
+										children: [
+											r + 1,
+											" מתוך ",
+											l.length
+										]
+									})
+								] })]
 							}),
 							/* @__PURE__ */ B.jsxs("div", {
 								className: "piece-info",
@@ -12380,10 +12410,10 @@ if (rl) {
 										"aria-live": "polite",
 										children: [/* @__PURE__ */ B.jsx(ac, {
 											className: "piece-name",
-											children: l.name
+											children: u.name
 										}), /* @__PURE__ */ B.jsx(En, {
 											className: "piece-spec",
-											children: l.spec
+											children: u.spec
 										})]
 									}),
 									/* @__PURE__ */ B.jsx("p", {
@@ -12392,7 +12422,7 @@ if (rl) {
 									}),
 									/* @__PURE__ */ B.jsx("a", {
 										className: "piece-whatsapp",
-										href: tl(l),
+										href: tl(u),
 										target: "_blank",
 										rel: "noopener noreferrer",
 										children: "רוצה משהו דומה בוואטסאפ"
@@ -12404,7 +12434,7 @@ if (rl) {
 											(function(e) {
 												let t = document.getElementById("cf-type"), n = document.getElementById("cf-msg");
 												t && (t.value = e.type), n && !n.value.trim() && (n.value = `אשמח למשהו בסגנון "${e.name}" (${e.spec}).`);
-											})(l), s.current = !0, o(!1);
+											})(u), s.current = !0, o(!1);
 										},
 										children: "להשאיר פרטים בטופס"
 									})

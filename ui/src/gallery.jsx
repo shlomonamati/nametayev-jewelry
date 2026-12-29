@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { Dialog } from '@base-ui/react/dialog';
 import { DirectionProvider } from '@base-ui/react/direction-provider';
@@ -21,6 +21,8 @@ function readPieces(grid) {
     return {
       type: el.dataset.type,
       src: img.getAttribute('src'),
+      srcSet: img.getAttribute('srcset') ?? undefined,
+      sizes: img.getAttribute('sizes') ?? undefined,
       alt: img.alt,
       name: el.querySelector('.portfolio-overlay-name').textContent.trim(),
       spec: el.querySelector('.portfolio-overlay-cat').textContent.trim(),
@@ -51,10 +53,28 @@ function Gallery({ pieces }) {
   const [index, setIndex] = useState(0);
   const [open, setOpen] = useState(false);
   const goingToForm = useRef(false);
+  const touch = useRef(null);
 
   const shown = filter === 'all' ? pieces : pieces.filter(p => p.type === filter);
   const piece = shown[index] ?? shown[0];
   const move = step => setIndex(i => (i + step + shown.length) % shown.length);
+
+  // The phone's Back button closes the piece instead of leaving the site (openLayer and dropLayer live in index.html)
+  useEffect(() => {
+    if (!open) return;
+    const close = () => setOpen(false);
+    window.openLayer?.(close);
+    return () => window.dropLayer?.(close);
+  }, [open]);
+
+  function onTouchEnd(e) {
+    const start = touch.current;
+    touch.current = null;
+    if (!start || shown.length < 2) return;
+    const dx = e.changedTouches[0].clientX - start.clientX;
+    const dy = e.changedTouches[0].clientY - start.clientY;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > 1.5 * Math.abs(dy)) move(dx > 0 ? 1 : -1);
+  }
 
   function show(i) {
     goingToForm.current = false;
@@ -78,6 +98,7 @@ function Gallery({ pieces }) {
   function finalFocus() {
     if (!goingToForm.current) return true;
     const first = document.getElementById('cf-first');
+    document.getElementById('contact-form')?.classList.remove('sent');
     document.getElementById('contact-form')?.scrollIntoView({ block: 'start' });
     return first ?? true;
   }
@@ -98,11 +119,11 @@ function Gallery({ pieces }) {
         {shown.length === 1 ? 'מוצג תכשיט אחד' : `מוצגים ${shown.length} תכשיטים`}
       </p>
 
-      <ul className={filter === 'all' ? 'portfolio-grid' : 'portfolio-grid is-filtered'}>
+      <ul className="portfolio-grid">
         {shown.map((p, i) => (
           <li key={p.src}>
             <button type="button" className="portfolio-item" aria-haspopup="dialog" onClick={() => show(i)}>
-              <img src={p.src} alt={p.alt} width="900" height="1200" loading="lazy" decoding="async" />
+              <img src={p.src} srcSet={p.srcSet} sizes={p.sizes} alt={p.alt} width="900" height="1200" loading="lazy" decoding="async" />
               <span className="portfolio-overlay">
                 <span className="portfolio-overlay-name">{p.name}</span>
                 <span className="portfolio-overlay-cat">{p.spec}</span>
@@ -116,8 +137,12 @@ function Gallery({ pieces }) {
         <Dialog.Portal>
           <Dialog.Backdrop className="piece-backdrop" />
           <Dialog.Popup className="piece" dir="rtl" onKeyDown={onKeyDown} finalFocus={finalFocus}>
-            <div className="piece-photo">
-              <img key={piece.src} src={piece.src} alt={piece.alt} width="900" height="1200" />
+            <div
+              className="piece-photo"
+              onTouchStart={e => { touch.current = e.touches.length === 1 ? e.touches[0] : null; }}
+              onTouchEnd={onTouchEnd}
+            >
+              <img key={piece.src} src={piece.src} srcSet={piece.srcSet} sizes="(max-width: 700px) 100vw, 580px" alt={piece.alt} width="900" height="1200" />
               {shown.length > 1 && (
                 <>
                   <button type="button" className="piece-nav piece-prev" onClick={() => move(-1)} aria-label="התכשיט הקודם">
@@ -126,6 +151,7 @@ function Gallery({ pieces }) {
                   <button type="button" className="piece-nav piece-next" onClick={() => move(1)} aria-label="התכשיט הבא">
                     <Chevron points="15 18 9 12 15 6" />
                   </button>
+                  <span className="piece-count">{index + 1} מתוך {shown.length}</span>
                 </>
               )}
             </div>
