@@ -27,9 +27,9 @@ test('the form messages and the pop-up form are readable', async ({ page }) => {
   expect(await contrast('.modal')).toEqual([]);
 });
 
-test('the guide pages are readable and do not scroll sideways', async ({ page }) => {
-  for (const name of ['diamond-ring-guide', 'custom-engagement-rings', 'gold-chain-for-women', 'choosing-jewelry-designer']) {
-    await page.goto(`/articles/${name}.html`);
+test('the guide and privacy pages are readable and do not scroll sideways', async ({ page }) => {
+  for (const name of ['articles/diamond-ring-guide', 'articles/custom-engagement-rings', 'articles/gold-chain-for-women', 'articles/choosing-jewelry-designer', 'privacy']) {
+    await page.goto(`/${name}.html`);
     await expect(page.locator('.article-hero')).toHaveCSS('background-color', 'rgb(23, 18, 16)');
     const { violations } = await new AxeBuilder({ page }).withRules(['color-contrast']).analyze();
     expect(violations.flatMap(v => v.nodes.map(n => n.target.join(' ') + ' ' + n.any[0].message)), name).toEqual([]);

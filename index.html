@@ -492,6 +492,8 @@
     .file-remove { min-height: 44px; padding: 0.4rem 1rem; background: none; border: 1px solid #94867c; border-radius: 2px; color: var(--fg); font: 500 1rem var(--body); cursor: pointer; }
     .field-error { display: none; color: var(--error); margin-top: 0.4rem; }
     .field-error.visible { display: block; }
+    .privacy-note { color: var(--muted); font-size: 1rem; line-height: 1.5; margin-bottom: 1rem; }
+    .privacy-note a { color: var(--fg); text-underline-offset: 0.25em; text-decoration-thickness: 1px; }
     .form-submit { width: 100%; margin-top: 0.6rem; }
     .success-msg { display: none; margin-top: 1.2rem; padding: 0.9rem 1.1rem; background: #24382b; color: #d5efdd; font-weight: 600; }
     .submit-error { margin-top: 1.2rem; padding: 0.9rem 1.1rem; background: #45201b; color: #ffe1db; }
@@ -1074,6 +1076,7 @@
           </div>
           <span class="field-error" id="cf-image-err" role="alert">ניתן להעלות רק JPG, PNG או WEBP עד 15MB</span>
         </div>
+        <p class="privacy-note">הפרטים ישמשו לחזרה אליכם ולהכנת הצעה, ויעברו לספקים שמסייעים לנו בכך. אין חובה חוקית למסור אותם. <a href="/privacy.html" target="_blank" rel="noopener">מדיניות הפרטיות (נפתח בחלון חדש)</a></p>
         <button type="submit" class="btn-primary form-submit">
           שליחה
         </button>
@@ -1104,6 +1107,7 @@
     </nav>
     <div class="footer-legal">
       <span class="footer-copy">© 2026 נמטייב תכשיטים</span>
+      <a class="a11y-statement" href="/privacy.html">מדיניות פרטיות</a>
       <button type="button" class="a11y-statement" onclick="showA11yStatement()">הצהרת נגישות</button>
       <button type="button" class="a11y-statement" data-cookie-notice>מידע על עוגיות</button>
     </div>
@@ -1148,6 +1152,7 @@
         </div>
         <span class="field-error" id="m-image-err" role="alert">ניתן להעלות רק JPG, PNG או WEBP עד 15MB</span>
       </div>
+      <p class="privacy-note">הפרטים ישמשו לחזרה אליכם ולהכנת הצעה, ויעברו לספקים שמסייעים לנו בכך. אין חובה חוקית למסור אותם. <a href="/privacy.html" target="_blank" rel="noopener">מדיניות הפרטיות (נפתח בחלון חדש)</a></p>
       <button type="submit" class="btn-primary form-submit">
         שליחה
       </button>
