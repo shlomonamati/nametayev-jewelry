@@ -131,6 +131,8 @@ test('AC-5: the field has a clear label, is keyboard reachable, and has no axe v
   await page.locator('#cf-msg').focus();
   await page.keyboard.press('Tab');
   await expect(page.locator('#cf-image')).toBeFocused();
+  // The form fades in on scroll; contrast is only meaningful once it is fully visible
+  await expect(page.locator('#contact-form')).toHaveCSS('opacity', '1');
   const results = await new AxeBuilder({ page }).include('#contact-form').analyze();
   expect(results.violations.map(v => v.id)).toEqual([]);
 });
