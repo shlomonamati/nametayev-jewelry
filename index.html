@@ -363,23 +363,6 @@
     @media (max-width: 600px) { .logo-img { height: 38px; width: 38px; } }
 
     /* ── BRAND FILM ── */
-    .brand-film {
-      background: radial-gradient(ellipse at 50% 40%, #14110d 0%, #060503 75%);
-      padding: 4rem 5%;
-      display: flex;
-      justify-content: center;
-    }
-    .brand-film-inner {
-      width: min(820px, 100%);
-      border-radius: 18px;
-      overflow: hidden;
-      border: 1px solid rgba(201,168,76,0.28);
-      box-shadow: 0 24px 70px rgba(0,0,0,0.6);
-      line-height: 0;
-    }
-    .brand-film-video { width: 100%; height: auto; display: block; }
-    @media (max-width: 600px) { .brand-film { padding: 2.5rem 5%; } }
-
     .nav-links {
       list-style: none;
       display: flex;
@@ -1800,32 +1783,6 @@
 
     </div>
   </section>
-
-  <!-- BRAND FILM -->
-  <section class="brand-film" aria-label="סרטון המותג של נמטייב תכשיטים">
-    <div class="brand-film-inner">
-      <video class="brand-film-video" id="brand-film-video" muted loop playsinline preload="none" poster="images/logo-namatiev-web.webp" aria-label="הנפשת הלוגו של נמטייב תכשיטים">
-        <source data-src="images/namatiev-logo-animation.mp4" type="video/mp4" />
-      </video>
-    </div>
-  </section>
-  <script>
-  (function(){
-    var v = document.getElementById('brand-film-video');
-    if (!v) return;
-    var src = v.querySelector('source');
-    var loaded = false;
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        if (e.isIntersecting){
-          if (!loaded && src && src.dataset.src){ src.src = src.dataset.src; v.load(); loaded = true; }
-          var p = v.play(); if (p && p.catch) p.catch(function(){});
-        } else { v.pause(); }
-      });
-    }, { threshold: 0.25 });
-    io.observe(v);
-  })();
-  </script>
 
   <!-- SERVICES -->
   <section id="services" aria-labelledby="services-heading">
