@@ -363,7 +363,7 @@
     .portfolio-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.2rem 1.2rem; }
     .portfolio-item { display: block; color: var(--fg); }
     .portfolio-item img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; }
-    .portfolio-overlay { padding-top: 0.75rem; }
+    .portfolio-overlay { display: block; padding-top: 0.75rem; }
     .portfolio-overlay-name { font-weight: 600; line-height: 1.35; }
     .portfolio-overlay-cat { color: var(--muted); font-size: 0.95rem; line-height: 1.4; }
     @media (max-width: 800px) { .portfolio-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 0.8rem; } }
@@ -782,8 +782,8 @@
       </div>
     </div>
     <div class="hero-photo">
-      <img src="images/portfolio-earring-model.jpg" srcset="images/web/portfolio-earring-model-480.webp 480w, images/web/portfolio-earring-model-900.webp 900w" sizes="(max-width: 800px) 100vw, 48vw" alt="אישה עונדת עגיל טיפה משובץ יהלומים" width="900" height="1200" fetchpriority="high" decoding="async" />
-      <img class="hero-detail" src="images/ring-oval.jpg" srcset="images/web/ring-oval-480.webp 480w, images/web/ring-oval-800.webp 800w" sizes="17vw" alt="טבעת זהב עם יהלום אובל על בד סאטן" width="800" height="792" loading="lazy" decoding="async" />
+      <img src="images/portfolio-earring-model.jpg" srcset="images/web/portfolio-earring-model-480.webp 480w, images/web/portfolio-earring-model-640.webp 640w, images/web/portfolio-earring-model-900.webp 900w" sizes="(max-width: 800px) 100vw, 48vw" alt="אישה עונדת עגיל טיפה משובץ יהלומים" width="900" height="1200" fetchpriority="high" decoding="async" />
+      <img class="hero-detail" src="images/ring-oval.jpg" srcset="images/web/ring-oval-480.webp 480w, images/web/ring-oval-640.webp 640w, images/web/ring-oval-800.webp 800w" sizes="17vw" alt="טבעת זהב עם יהלום אובל על בד סאטן" width="800" height="792" loading="lazy" decoding="async" />
     </div>
   </section>
 
@@ -796,7 +796,7 @@
     <div class="portfolio-grid" role="list">
       <article data-type="ring" class="portfolio-item" role="listitem">
         <img
-          src="images/portfolio-ring-halo.jpg" srcset="images/web/portfolio-ring-halo-480.webp 480w, images/web/portfolio-ring-halo-900.webp 900w" sizes="(max-width: 800px) 50vw, 25vw"
+          src="images/portfolio-ring-halo.jpg" srcset="images/web/portfolio-ring-halo-480.webp 480w, images/web/portfolio-ring-halo-640.webp 640w, images/web/portfolio-ring-halo-900.webp 900w" sizes="(max-width: 800px) 50vw, 25vw"
           alt="טבעת האלו זהב לבן משובצת יהלומים עגולים"
           width="900" height="1200" loading="lazy" decoding="async"
         />
@@ -808,7 +808,7 @@
 
       <article data-type="ring" class="portfolio-item" role="listitem">
         <img
-          src="images/portfolio-ring-oval.jpg" srcset="images/web/portfolio-ring-oval-480.webp 480w, images/web/portfolio-ring-oval-900.webp 900w" sizes="(max-width: 800px) 50vw, 25vw"
+          src="images/portfolio-ring-oval.jpg" srcset="images/web/portfolio-ring-oval-480.webp 480w, images/web/portfolio-ring-oval-640.webp 640w, images/web/portfolio-ring-oval-900.webp 900w" sizes="(max-width: 800px) 50vw, 25vw"
           alt="טבעת סוליטר זהב צהוב עם יהלום אובל"
           width="900" height="1200" loading="lazy" decoding="async"
         />
@@ -820,7 +820,7 @@
 
       <article data-type="earrings" class="portfolio-item" role="listitem">
         <img
-          src="images/portfolio-earring-model.jpg" srcset="images/web/portfolio-earring-model-480.webp 480w, images/web/portfolio-earring-model-900.webp 900w" sizes="(max-width: 800px) 50vw, 25vw"
+          src="images/portfolio-earring-model.jpg" srcset="images/web/portfolio-earring-model-480.webp 480w, images/web/portfolio-earring-model-640.webp 640w, images/web/portfolio-earring-model-900.webp 900w" sizes="(max-width: 800px) 50vw, 25vw"
           alt="דוגמנית עונדת עגיל טיפה יהלום בזהב לבן"
           width="900" height="1200" loading="lazy" decoding="async"
         />
@@ -832,7 +832,7 @@
 
       <article data-type="earrings" class="portfolio-item" role="listitem">
         <img
-          src="images/portfolio-earrings-pear.jpg" srcset="images/web/portfolio-earrings-pear-480.webp 480w, images/web/portfolio-earrings-pear-900.webp 900w" sizes="(max-width: 800px) 50vw, 25vw"
+          src="images/portfolio-earrings-pear.jpg" srcset="images/web/portfolio-earrings-pear-480.webp 480w, images/web/portfolio-earrings-pear-640.webp 640w, images/web/portfolio-earrings-pear-900.webp 900w" sizes="(max-width: 800px) 50vw, 25vw"
           alt="זוג עגילי יהלום כפולים בליטוש אגס"
           width="900" height="1200" loading="lazy" decoding="async"
         />
@@ -844,7 +844,7 @@
 
       <article data-type="ring" class="portfolio-item" role="listitem">
         <img
-          src="images/portfolio-ring-engraved.jpg" srcset="images/web/portfolio-ring-engraved-480.webp 480w, images/web/portfolio-ring-engraved-900.webp 900w" sizes="(max-width: 800px) 50vw, 25vw"
+          src="images/portfolio-ring-engraved.jpg" srcset="images/web/portfolio-ring-engraved-480.webp 480w, images/web/portfolio-ring-engraved-640.webp 640w, images/web/portfolio-ring-engraved-900.webp 900w" sizes="(max-width: 800px) 50vw, 25vw"
           alt="טבעת זהב עם חריטת שם ויהלום קטן"
           width="900" height="1200" loading="lazy" decoding="async"
         />
@@ -856,7 +856,7 @@
 
       <article data-type="necklace" class="portfolio-item" role="listitem">
         <img
-          src="images/portfolio-necklace-pendant.jpg" srcset="images/web/portfolio-necklace-pendant-480.webp 480w, images/web/portfolio-necklace-pendant-900.webp 900w" sizes="(max-width: 800px) 50vw, 25vw"
+          src="images/portfolio-necklace-pendant.jpg" srcset="images/web/portfolio-necklace-pendant-480.webp 480w, images/web/portfolio-necklace-pendant-640.webp 640w, images/web/portfolio-necklace-pendant-900.webp 900w" sizes="(max-width: 800px) 50vw, 25vw"
           alt="שרשרת זהב צהוב עם תליון יהלום אובל"
           width="900" height="1200" loading="lazy" decoding="async"
         />
@@ -868,7 +868,7 @@
 
       <article data-type="bracelet" class="portfolio-item" role="listitem">
         <img
-          src="images/portfolio-bracelets-tennis.jpg" srcset="images/web/portfolio-bracelets-tennis-480.webp 480w, images/web/portfolio-bracelets-tennis-900.webp 900w" sizes="(max-width: 800px) 50vw, 25vw"
+          src="images/portfolio-bracelets-tennis.jpg" srcset="images/web/portfolio-bracelets-tennis-480.webp 480w, images/web/portfolio-bracelets-tennis-640.webp 640w, images/web/portfolio-bracelets-tennis-900.webp 900w" sizes="(max-width: 800px) 50vw, 25vw"
           alt="ארבעה צמידי טניס משובצים יהלומים בגדלים שונים"
           width="900" height="1200" loading="lazy" decoding="async"
         />
@@ -880,7 +880,7 @@
 
       <article data-type="bracelet" class="portfolio-item" role="listitem">
         <img
-          src="images/portfolio-bracelet-gold.jpg" srcset="images/web/portfolio-bracelet-gold-480.webp 480w, images/web/portfolio-bracelet-gold-900.webp 900w" sizes="(max-width: 800px) 50vw, 25vw"
+          src="images/portfolio-bracelet-gold.jpg" srcset="images/web/portfolio-bracelet-gold-480.webp 480w, images/web/portfolio-bracelet-gold-640.webp 640w, images/web/portfolio-bracelet-gold-900.webp 900w" sizes="(max-width: 800px) 50vw, 25vw"
           alt="צמיד חוליות לגבר בשילוב זהב צהוב ולבן"
           width="900" height="1200" loading="lazy" decoding="async"
         />
@@ -915,42 +915,42 @@
       <ul class="service-list" role="list">
         <li class="service">
           <a href="#contact-form" data-service="טבעות אירוסין" data-type="engagement">
-            <img src="images/ring-marquise.jpg" srcset="images/web/ring-marquise-480.webp 480w, images/web/ring-marquise-800.webp 800w" sizes="(max-width: 800px) 104px, 42vw" alt="" width="800" height="618" loading="lazy" decoding="async" />
+            <img src="images/ring-marquise.jpg" srcset="images/web/ring-marquise-480.webp 480w, images/web/ring-marquise-640.webp 640w, images/web/ring-marquise-800.webp 800w" sizes="(max-width: 800px) 104px, 42vw" alt="" width="800" height="618" loading="lazy" decoding="async" />
             <h3>טבעות אירוסין</h3>
             <p>בוחרים יחד אבן, מתכת וסגנון, ומעצבים טבעת סביב הסיפור שלכם.</p>
           </a>
         </li>
         <li class="service">
           <a href="#contact-form" data-service="תכשיטים לאירועים">
-            <img src="images/earring-drop.jpg" srcset="images/web/earring-drop-480.webp 480w, images/web/earring-drop-800.webp 800w" sizes="(max-width: 800px) 104px, 42vw" alt="" width="800" height="589" loading="lazy" decoding="async" />
+            <img src="images/earring-drop.jpg" srcset="images/web/earring-drop-480.webp 480w, images/web/earring-drop-640.webp 640w, images/web/earring-drop-800.webp 800w" sizes="(max-width: 800px) 104px, 42vw" alt="" width="800" height="589" loading="lazy" decoding="async" />
             <h3>תכשיטים לאירועים</h3>
             <p>שרשראות, עגילים וצמידים לחתונות, לבת מצווה ולרגעים גדולים.</p>
           </a>
         </li>
         <li class="service">
           <a href="#contact-form" data-service="חריטה אישית">
-            <img src="images/portfolio-ring-engraved.jpg" srcset="images/web/portfolio-ring-engraved-480.webp 480w, images/web/portfolio-ring-engraved-900.webp 900w" sizes="(max-width: 800px) 104px, 42vw" alt="" width="900" height="1200" loading="lazy" decoding="async" />
+            <img src="images/portfolio-ring-engraved.jpg" srcset="images/web/portfolio-ring-engraved-480.webp 480w, images/web/portfolio-ring-engraved-640.webp 640w, images/web/portfolio-ring-engraved-900.webp 900w" sizes="(max-width: 800px) 104px, 42vw" alt="" width="900" height="1200" loading="lazy" decoding="async" />
             <h3>חריטה אישית</h3>
             <p>שם, תאריך או משפט שחשוב לכם, על כל סוגי התכשיטים.</p>
           </a>
         </li>
         <li class="service">
           <a href="#contact-form" data-service="תיקון ועיצוב מחדש">
-            <img src="images/rings-two.jpg" srcset="images/web/rings-two-480.webp 480w, images/web/rings-two-800.webp 800w" sizes="(max-width: 800px) 104px, 42vw" alt="" width="800" height="438" loading="lazy" decoding="async" />
+            <img src="images/rings-two.jpg" srcset="images/web/rings-two-480.webp 480w, images/web/rings-two-640.webp 640w, images/web/rings-two-800.webp 800w" sizes="(max-width: 800px) 104px, 42vw" alt="" width="800" height="438" loading="lazy" decoding="async" />
             <h3>תיקון ועיצוב מחדש</h3>
             <p>תיקון, ניקוי, שינוי מידה, או תכשיט ישן שהופך לחדש.</p>
           </a>
         </li>
         <li class="service">
           <a href="#contact-form" data-service="מתנות">
-            <img src="images/necklace-drop.jpg" srcset="images/web/necklace-drop-480.webp 480w, images/web/necklace-drop-800.webp 800w" sizes="(max-width: 800px) 104px, 42vw" alt="" width="800" height="440" loading="lazy" decoding="async" />
+            <img src="images/necklace-drop.jpg" srcset="images/web/necklace-drop-480.webp 480w, images/web/necklace-drop-640.webp 640w, images/web/necklace-drop-800.webp 800w" sizes="(max-width: 800px) 104px, 42vw" alt="" width="800" height="440" loading="lazy" decoding="async" />
             <h3>מתנות</h3>
             <p>נעזור לכם לבחור ולעצב מתנה שמתאימה בדיוק למי שמקבל אותה.</p>
           </a>
         </li>
         <li class="service">
           <a href="#contact-form" data-service="קולקציית יוקרה">
-            <img src="images/portfolio-bracelets-tennis.jpg" srcset="images/web/portfolio-bracelets-tennis-480.webp 480w, images/web/portfolio-bracelets-tennis-900.webp 900w" sizes="(max-width: 800px) 104px, 42vw" alt="" width="900" height="1200" loading="lazy" decoding="async" />
+            <img src="images/portfolio-bracelets-tennis.jpg" srcset="images/web/portfolio-bracelets-tennis-480.webp 480w, images/web/portfolio-bracelets-tennis-640.webp 640w, images/web/portfolio-bracelets-tennis-900.webp 900w" sizes="(max-width: 800px) 104px, 42vw" alt="" width="900" height="1200" loading="lazy" decoding="async" />
             <h3>קולקציית יוקרה</h3>
             <p>זהב 18K, פלטינה ויהלומים נבחרים.</p>
           </a>
@@ -994,7 +994,7 @@
       <h2 id="articles-heading">מדריכים לפני שקונים</h2>
       <div class="guides">
         <a class="guide" href="articles/diamond-ring-guide.html">
-          <img src="images/portfolio-ring-halo.jpg" srcset="images/web/portfolio-ring-halo-480.webp 480w, images/web/portfolio-ring-halo-900.webp 900w" sizes="(max-width: 800px) 90vw, 50vw" alt="" width="900" height="1200" loading="lazy" decoding="async" />
+          <img src="images/portfolio-ring-halo.jpg" srcset="images/web/portfolio-ring-halo-480.webp 480w, images/web/portfolio-ring-halo-640.webp 640w, images/web/portfolio-ring-halo-900.webp 900w" sizes="(max-width: 800px) 90vw, 50vw" alt="" width="900" height="1200" loading="lazy" decoding="async" />
           <div>
             <h3>טבעת יהלום: בחירה, גדלים ומחירים</h3>
             <p class="guide-text">איך קוראים 4Cs, איך בוחרים מתכת ומידה, מה ההבדל בין יהלום מעבדה לטבעי, ואילו טעויות כדאי למנוע.</p>
@@ -1002,21 +1002,21 @@
           </div>
         </a>
         <a class="guide" href="articles/custom-engagement-rings.html">
-          <img src="images/ring-oval.jpg" srcset="images/web/ring-oval-480.webp 480w, images/web/ring-oval-800.webp 800w" sizes="(max-width: 800px) 90vw, 50vw" alt="" width="800" height="792" loading="lazy" decoding="async" />
+          <img src="images/ring-oval.jpg" srcset="images/web/ring-oval-480.webp 480w, images/web/ring-oval-640.webp 640w, images/web/ring-oval-800.webp 800w" sizes="(max-width: 800px) 90vw, 50vw" alt="" width="800" height="792" loading="lazy" decoding="async" />
           <div>
             <h3>טבעות אירוסין בעיצוב אישי: המדריך לתהליך</h3>
             <p class="guide-time">8 דקות קריאה</p>
           </div>
         </a>
         <a class="guide" href="articles/gold-chain-for-women.html">
-          <img src="images/portfolio-necklace-pendant.jpg" srcset="images/web/portfolio-necklace-pendant-480.webp 480w, images/web/portfolio-necklace-pendant-900.webp 900w" sizes="(max-width: 800px) 90vw, 50vw" alt="" width="900" height="1200" loading="lazy" decoding="async" />
+          <img src="images/portfolio-necklace-pendant.jpg" srcset="images/web/portfolio-necklace-pendant-480.webp 480w, images/web/portfolio-necklace-pendant-640.webp 640w, images/web/portfolio-necklace-pendant-900.webp 900w" sizes="(max-width: 800px) 90vw, 50vw" alt="" width="900" height="1200" loading="lazy" decoding="async" />
           <div>
             <h3>שרשרת זהב לאישה: 7 סגנונות לכל אירוע</h3>
             <p class="guide-time">7 דקות קריאה</p>
           </div>
         </a>
         <a class="guide" href="articles/choosing-jewelry-designer.html">
-          <img src="images/portfolio-earrings-pear.jpg" srcset="images/web/portfolio-earrings-pear-480.webp 480w, images/web/portfolio-earrings-pear-900.webp 900w" sizes="(max-width: 800px) 90vw, 50vw" alt="" width="900" height="1200" loading="lazy" decoding="async" />
+          <img src="images/portfolio-earrings-pear.jpg" srcset="images/web/portfolio-earrings-pear-480.webp 480w, images/web/portfolio-earrings-pear-640.webp 640w, images/web/portfolio-earrings-pear-900.webp 900w" sizes="(max-width: 800px) 90vw, 50vw" alt="" width="900" height="1200" loading="lazy" decoding="async" />
           <div>
             <h3>מעצבות תכשיטים מומלצות: 5 דברים לבדוק</h3>
             <p class="guide-time">7 דקות קריאה</p>
