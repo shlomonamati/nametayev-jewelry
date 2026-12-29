@@ -303,7 +303,7 @@
     }
 
     /* ── NAV ── */
-    nav {
+    #main-nav {
       position: fixed;
       top: 0; left: 0; right: 0;
       z-index: 200;
@@ -317,7 +317,7 @@
       border-bottom: 1px solid rgba(201,168,76,0.18);
       transition: padding 0.3s, background 0.3s, box-shadow 0.3s;
     }
-    nav::after {
+    #main-nav::after {
       content: '';
       position: absolute;
       bottom: 0; left: 5%; right: 5%;
@@ -325,7 +325,7 @@
       background: linear-gradient(90deg, transparent, rgba(201,168,76,0.4), transparent);
       pointer-events: none;
     }
-    nav.scrolled {
+    #main-nav.scrolled {
       padding: 0.8rem 5%;
       background: rgba(6,5,3,0.98);
       box-shadow: 0 4px 40px rgba(0,0,0,0.5);
@@ -360,7 +360,7 @@
       display: block;
       border-radius: 8px;
     }
-    nav.scrolled .logo-img { height: 40px; width: 40px; }
+    #main-nav.scrolled .logo-img { height: 40px; width: 40px; }
     @media (max-width: 600px) { .logo-img { height: 38px; width: 38px; } }
 
     /* ── BRAND FILM ── */
@@ -1525,6 +1525,13 @@
       border: 1px solid rgba(201,168,76,0.2);
     }
     .success-msg[aria-live] { }
+    .submit-error {
+      margin-top: 1rem; padding: 0.9rem 1rem; border-radius: 8px;
+      background: #2a1210; border: 1px solid #ff9a8a; color: #ffd9d2;
+      font-size: 0.92rem; line-height: 1.7;
+    }
+    .submit-error[hidden] { display: none; }
+    .submit-error a { color: #fff; font-weight: 700; text-decoration: underline; }
 
     /* ── SCROLL INDICATOR ── */
     .scroll-progress {
@@ -2166,6 +2173,10 @@
         <div class="success-msg" id="contact-success" role="status" aria-live="polite">
           ✓ תודה! נחזור אליכם בהקדם.
         </div>
+        <div class="submit-error" id="contact-error" role="alert" tabindex="-1" hidden>
+          השליחה לא הצליחה והפרטים לא הגיעו אלינו. נסו לשלוח שוב, או פנו אלינו
+          <a href="https://wa.me/972542985027?text=%D7%94%D7%99%D7%99%2C%20%D7%A0%D7%99%D7%A1%D7%99%D7%AA%D7%99%20%D7%9C%D7%94%D7%A9%D7%90%D7%99%D7%A8%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%91%D7%90%D7%AA%D7%A8%20%D7%95%D7%94%D7%A9%D7%9C%D7%99%D7%97%D7%94%20%D7%9C%D7%90%20%D7%94%D7%A6%D7%9C%D7%99%D7%97%D7%94" target="_blank" rel="noopener noreferrer">בוואטסאפ</a> או בטלפון <a href="tel:+972542985027">054-2985027</a>.
+        </div>
       </form>
 
     </div>
@@ -2236,6 +2247,10 @@
       </button>
       <div class="success-msg" id="modal-success" role="status" aria-live="polite">
         ✓ קיבלנו! נחזור אליכם בהקדם.
+      </div>
+      <div class="submit-error" id="modal-error" role="alert" tabindex="-1" hidden>
+        השליחה לא הצליחה והפרטים לא הגיעו אלינו. נסו לשלוח שוב, או פנו אלינו
+        <a href="https://wa.me/972542985027?text=%D7%94%D7%99%D7%99%2C%20%D7%A0%D7%99%D7%A1%D7%99%D7%AA%D7%99%20%D7%9C%D7%94%D7%A9%D7%90%D7%99%D7%A8%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%91%D7%90%D7%AA%D7%A8%20%D7%95%D7%94%D7%A9%D7%9C%D7%99%D7%97%D7%94%20%D7%9C%D7%90%20%D7%94%D7%A6%D7%9C%D7%99%D7%97%D7%94" target="_blank" rel="noopener noreferrer">בוואטסאפ</a> או בטלפון <a href="tel:+972542985027">054-2985027</a>.
       </div>
     </form>
   </div>
@@ -2779,6 +2794,9 @@ async function handleSubmit(e, successId) {
     source:       successId === 'modal-success' ? 'modal' : 'contact_form'
   };
 
+  const errorBox = document.getElementById(successId.replace('-success', '-error'));
+  if (errorBox) errorBox.hidden = true;
+
   // Show loading state
   const submitBtn = form.querySelector('[type="submit"]');
   if (submitBtn) { submitBtn.disabled = true; submitBtn.style.opacity = '0.7'; }
@@ -2789,9 +2807,15 @@ async function handleSubmit(e, successId) {
     if (imagePath) payload.image_path = imagePath;
   }
 
-  await saveToSupabase(payload);
+  const saved = await saveToSupabase(payload);
 
   if (submitBtn) { submitBtn.disabled = false; submitBtn.style.opacity = ''; }
+
+  // Never thank the customer for a lead that was not saved; keep what they typed so they can retry
+  if (!saved) {
+    if (errorBox) { errorBox.hidden = false; errorBox.focus(); }
+    return;
+  }
 
   const msg = document.getElementById(successId);
   if (msg) {
