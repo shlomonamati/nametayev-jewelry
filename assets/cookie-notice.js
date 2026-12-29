@@ -43,8 +43,8 @@
     '<details><summary>מה בדיוק נשמר?</summary><ul>' +
     '<li><strong>הגדרות נגישות</strong> – גודל טקסט, ניגודיות וכדומה, כדי שיישמרו לביקור הבא.</li>' +
     '<li><strong>אישור ההודעה הזו</strong> – כדי שלא תוצג שוב.</li>' +
-    '<li><strong>שירותים חיצוניים</strong> – גופנים וקוד תצוגה נטענים מ-Google Fonts ומ-Cloudflare, ' +
-    'שמקבלים לשם כך את כתובת ה-IP שלכם.</li>' +
+    '<li><strong>שירותים חיצוניים</strong> – גופנים נטענים מ-Google Fonts, ' +
+    'שמקבל לשם כך את כתובת ה-IP שלכם.</li>' +
     '</ul><p>המידע נשמר במכשיר שלכם (Local Storage), ואפשר למחוק אותו בכל עת דרך הגדרות הדפדפן. ' +
     '<a href="/privacy.html">מדיניות הפרטיות</a></p></details>' +
     '<button type="button">הבנתי</button>';

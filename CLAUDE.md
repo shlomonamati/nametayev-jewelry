@@ -1,6 +1,7 @@
 # namatievjewllery.com — נמטייב תכשיטים
 
 Static site: one `index.html` (inline CSS/JS) + `articles/`, Hebrew RTL, deployed by Vercel from `main`.
+The jewelry gallery is a React island (Base UI): source in `ui/`, build with `cd ui && npm install && npm run build`, and commit `assets/app/` (Vercel runs no build). Pieces are edited in the `#gallery` markup in `index.html`, not in React.
 Leads go to Supabase (`contact_submissions`, private bucket `reference-images`); the `notify-lead` Edge Function emails Shlomi.
 Design rules: `STYLE-BUILD-GUIDE.md` (gold on dark, accessibility first, performance first). The accessibility menu is the official white-and-blue style.
 
