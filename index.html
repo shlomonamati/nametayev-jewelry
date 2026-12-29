@@ -22,7 +22,7 @@
   <!-- Open Graph -->
   <meta property="og:type" content="business.business" />
   <meta property="og:title" content="נמטייב תכשיטים | טבעות אירוסין ועיצוב אישי – רמת גן" />
-  <meta property="og:description" content="מומחים לתכשיטים בעיצוב אישי — טבעות אירוסין, שרשראות, עגילים וצמידים. 8 שנות ניסיון, זהב 14K/18K. הבורסה, רמת גן. 054-2985027" />
+  <meta property="og:description" content="מומחים לתכשיטים בעיצוב אישי — טבעות אירוסין, שרשראות, עגילים וצמידים. זהב 14K/18K. הבורסה, רמת גן. 054-2985027" />
   <meta property="og:image" content="https://namatievjewllery.com/images/portfolio-ring-halo.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="1200" />
@@ -524,20 +524,6 @@
       line-height: 1.9;
       margin-bottom: 1rem;
     }
-    .about-badges {
-      display: flex;
-      gap: 1.5rem;
-      margin: 1.8rem 0;
-      flex-wrap: wrap;
-    }
-    .about-badge {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.3rem;
-    }
-    .about-badge-num { font-size: 2rem; font-weight: 900; color: var(--gold-dark); line-height: 1; }
-    .about-badge-label { font-size: 0.85rem; color: #6b5535; font-weight: 500; text-align: center; }
     .about-photo-wrap {
       position: relative;
       flex-shrink: 0;
@@ -570,6 +556,7 @@
       box-shadow: 0 4px 16px rgba(0,0,0,0.15);
     }
     .about-btn {
+      margin-top: 0.8rem;
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
@@ -641,10 +628,8 @@
       .hero-text-side { padding: 3rem 5%; }
       .hero-inner { max-width: 100%; text-align: center; }
       .hero-cta { justify-content: center; }
-      .hero-stats { justify-content: center; }
       .about-wrapper { grid-template-columns: 1fr; text-align: center; }
       .about-photo-wrap { margin: 0 auto; }
-      .about-badges { justify-content: center; }
       .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 480px) {
@@ -711,27 +696,6 @@
       flex-wrap: wrap;
       animation: fade-up 0.9s ease 0.3s both;
     }
-
-    .hero-stats {
-      display: flex;
-      justify-content: center;
-      gap: 4rem;
-      margin-top: 5rem;
-      padding-top: 3rem;
-      border-top: 1px solid rgba(201,168,76,0.1);
-      animation: fade-up 0.9s ease 0.4s both;
-    }
-
-    .stat { text-align: center; }
-    .stat-num {
-      font-size: 2.4rem;
-      font-weight: 900;
-      color: var(--gold);
-      display: block;
-      line-height: 1;
-      margin-bottom: 0.3rem;
-    }
-    .stat-label { font-size: 0.8rem; color: var(--text-muted); font-weight: 400; }
 
     /* ── BUTTONS ── */
     .btn-primary {
@@ -1204,7 +1168,7 @@
     /* ── ACCESSIBILITY WIDGET ── */
     .aw-trigger {
       position: fixed;
-      bottom: 5.5rem;
+      bottom: 88px;
       left: 1.5rem;
       z-index: 400;
       width: 54px; height: 54px;
@@ -1222,13 +1186,16 @@
     .aw-trigger:hover { transform: scale(1.1); box-shadow: 0 6px 30px rgba(37,99,235,0.6); }
     .aw-trigger:focus-visible { outline: var(--focus-ring); outline-offset: 4px; }
 
+    /* px, not rem: the text-size control must not move the panel. dvh: excludes the phone's address bar */
     .aw-panel {
+      --aw-bottom: 80px;
       position: fixed;
-      bottom: 5rem;
+      bottom: var(--aw-bottom);
       left: 1.5rem;
       z-index: 401;
       width: min(300px, calc(100vw - 2rem));
-      max-height: calc(100vh - 7rem);
+      max-height: calc(100vh - var(--aw-bottom) - 16px);
+      max-height: calc(100dvh - var(--aw-bottom) - 16px);
       background: #FFFFFF;
       border: 1px solid rgba(74,144,226,0.25);
       border-radius: 16px;
@@ -1246,7 +1213,8 @@
       opacity: 1;
       pointer-events: all;
     }
-    .aw-body { overflow-y: auto; flex: 1; }
+    .aw-body { overflow-y: auto; flex: 1; min-height: 0; overscroll-behavior: contain; }
+    .aw-header, .aw-footer { flex-shrink: 0; }
 
     .aw-header {
       background: linear-gradient(135deg, #1E5FD0, #4A90E2);
@@ -1269,7 +1237,7 @@
       font-weight: 500;
     }
     .aw-close {
-      width: 28px; height: 28px;
+      width: 44px; height: 44px; flex-shrink: 0;
       border-radius: 50%;
       background: rgba(255,255,255,0.18);
       border: none;
@@ -1331,9 +1299,9 @@
     }
     .aw-font-row.active { border-color: #1E5FD0; background: rgba(74,144,226,0.08); }
     .aw-font-label { color: #1E2A3A; font-size: 0.8rem; font-weight: 500; }
-    .aw-font-controls { display: flex; gap: 0.4rem; }
+    .aw-font-controls { display: flex; align-items: center; gap: 0.4rem; }
     .aw-font-btn {
-      width: 30px; height: 30px;
+      width: 40px; height: 40px;
       border-radius: 6px;
       border: 1px solid rgba(74,144,226,0.3);
       background: #FFFFFF;
@@ -1385,17 +1353,18 @@
     body.aw-hide-images svg:not([aria-hidden]) { opacity: 0 !important; }
     body.aw-spacing * { letter-spacing: 0.12em !important; word-spacing: 0.16em !important; }
     body.aw-line-height * { line-height: 2.2 !important; }
-    body.aw-invert { filter: invert(1) hue-rotate(180deg); }
+    /* On <html>: a filter on <body> would detach every fixed element (menu, floating buttons) from the screen */
+    html:has(body.aw-invert) { filter: invert(1) hue-rotate(180deg); }
     body.aw-invert img, body.aw-invert video, body.aw-invert canvas { filter: invert(1) hue-rotate(180deg); }
-    body.aw-contrast { filter: contrast(1.5) saturate(0.5); }
+    html:has(body.aw-contrast) { filter: contrast(1.5) saturate(0.5); }
     body.aw-text-left * { text-align: left !important; direction: ltr !important; }
     body.aw-no-anim *, body.aw-no-anim *::before, body.aw-no-anim *::after { animation: none !important; transition: none !important; }
     body.aw-focus-guide *:focus { outline: 3px solid #ff0 !important; outline-offset: 4px !important; box-shadow: 0 0 0 6px rgba(255,255,0,0.2) !important; }
     body.aw-text-align-center * { text-align: center !important; }
 
     @media (max-width: 480px) {
-      .aw-panel { left: 0.5rem; width: calc(100vw - 1rem); bottom: 9rem; }
-      .aw-trigger { left: 0.8rem; bottom: 5rem; }
+      .aw-panel { left: 0.5rem; width: calc(100vw - 1rem); --aw-bottom: 144px; }
+      .aw-trigger { left: 0.8rem; bottom: 80px; }
     }
 
     /* ── HIGH CONTRAST MODE ── */
@@ -1587,7 +1556,6 @@
       .nav-links { display: none; flex-direction: column; position: absolute; top: 100%; right: 0; left: 0; background: rgba(8,8,8,0.97); padding: 1.5rem; gap: 1.2rem; border-bottom: 1px solid rgba(201,168,76,0.12); }
       .nav-links.open { display: flex; }
       .hamburger { display: flex; }
-      .hero-stats { gap: 2rem; flex-wrap: wrap; }
       .contact-wrapper { grid-template-columns: 1fr; }
       .form-row { grid-template-columns: 1fr; }
       .a11y-bar { left: 0.8rem; bottom: 0.8rem; }
@@ -1682,20 +1650,6 @@
           </a>
         </div>
 
-        <div class="hero-stats" role="list" aria-label="נתוני העסק">
-          <div class="stat" role="listitem">
-            <span class="stat-num" data-count="200" aria-label="מעל 200">+200</span>
-            <span class="stat-label">תכשיטים נוצרו</span>
-          </div>
-          <div class="stat" role="listitem">
-            <span class="stat-num" data-count="4" aria-label="4">4</span>
-            <span class="stat-label">שנות ניסיון</span>
-          </div>
-          <div class="stat" role="listitem">
-            <span class="stat-num" aria-label="100 אחוז">100%</span>
-            <span class="stat-label">עיצוב ייחודי</span>
-          </div>
-        </div>
       </div>
     </div>
 
@@ -1826,17 +1780,6 @@
         <p>
           כל תכשיט נוצר בידיים בסטודיו שלי בבורסה, רמת גן — עם חומרים מהמעלה הראשונה: זהב 14K/18K, פלטינה, יהלומים טבעיים ויהלומי מעבדה ואבני חן נבחרות.
         </p>
-
-        <div class="about-badges" role="list" aria-label="נתוני ניסיון">
-          <div class="about-badge" role="listitem">
-            <span class="about-badge-num" data-count="200">+200</span>
-            <span class="about-badge-label">תכשיטים שנוצרו</span>
-          </div>
-          <div class="about-badge" role="listitem">
-            <span class="about-badge-num" data-count="4">4</span>
-            <span class="about-badge-label">שנות ניסיון</span>
-          </div>
-        </div>
 
         <a href="#contact" class="about-btn">
           ספרו לי מה אתם מחפשים
@@ -2154,7 +2097,7 @@
           </div>
           <span class="field-error" id="cf-image-err" role="alert">ניתן להעלות רק JPG, PNG או WEBP עד 15MB</span>
         </div>
-        <button type="submit" class="btn-primary form-submit" aria-label="שליחת הטופס">
+        <button type="submit" class="btn-primary form-submit">
           <span>✦ שלחו פרטים</span>
         </button>
         <div class="success-msg" id="contact-success" role="status" aria-live="polite">
@@ -2229,7 +2172,7 @@
         </div>
         <span class="field-error" id="m-image-err" role="alert">ניתן להעלות רק JPG, PNG או WEBP עד 15MB</span>
       </div>
-      <button type="submit" class="btn-primary form-submit" aria-label="שליחת הפרטים">
+      <button type="submit" class="btn-primary form-submit">
         <span>✦ שלחו פרטים</span>
       </button>
       <div class="success-msg" id="modal-success" role="status" aria-live="polite">
@@ -2438,36 +2381,6 @@ document.querySelectorAll('.service-card').forEach(card => {
     if (e.key === 'Enter' || e.key === ' ') openModal();
   });
 });
-
-/* ── COUNTER ANIMATION ── */
-function animateCounter(el, target) {
-  let start = 0;
-  const duration = 1800;
-  const step = (timestamp) => {
-    if (!start) start = timestamp;
-    const progress = Math.min((timestamp - start) / duration, 1);
-    const eased = 1 - Math.pow(1 - progress, 3);
-    el.textContent = (el.dataset.prefix || '') + Math.round(eased * target) + (el.dataset.suffix || '');
-    if (progress < 1) requestAnimationFrame(step);
-  };
-  requestAnimationFrame(step);
-}
-
-const counterObs = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if (e.isIntersecting) {
-      const el = e.target;
-      const target = parseInt(el.dataset.count);
-      if (!isNaN(target)) {
-        const prefix = el.textContent.startsWith('+') ? '+' : '';
-        el.dataset.prefix = prefix;
-        animateCounter(el, target);
-      }
-      counterObs.unobserve(el);
-    }
-  });
-}, { threshold: 0.5 });
-document.querySelectorAll('[data-count]').forEach(el => counterObs.observe(el));
 
 /* ── HAMBURGER ── */
 const hamburger = document.getElementById('hamburger');
