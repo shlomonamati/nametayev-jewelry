@@ -12305,12 +12305,12 @@ if (rl) {
 					}, e))
 				}),
 				/* @__PURE__ */ B.jsx("p", {
-					className: "gallery-status",
+					className: "sr-only",
 					role: "status",
 					children: c.length === 1 ? "מוצג תכשיט אחד" : `מוצגים ${c.length} תכשיטים`
 				}),
 				/* @__PURE__ */ B.jsx("ul", {
-					className: "portfolio-grid",
+					className: t === "all" ? "portfolio-grid" : "portfolio-grid is-filtered",
 					children: c.map((e, t) => /* @__PURE__ */ B.jsx("li", { children: /* @__PURE__ */ B.jsxs("button", {
 						type: "button",
 						className: "portfolio-item",

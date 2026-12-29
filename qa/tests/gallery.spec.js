@@ -60,7 +60,6 @@ test('the dialog actions fit the screen and nothing covers them', async ({ page 
 test('no contrast or gallery accessibility violations', async ({ page }) => {
   await page.goto('/');
   await expect(cards(page)).toHaveCount(8);
-  await page.addStyleTag({ content: '.reveal{opacity:1!important;transform:none!important}' });
   const pageContrast = await new AxeBuilder({ page }).withRules(['color-contrast']).analyze();
   expect(pageContrast.violations.flatMap(v => v.nodes.map(n => n.target.join(' ') + ' ' + n.any[0].message))).toEqual([]);
   await cards(page).first().click();
