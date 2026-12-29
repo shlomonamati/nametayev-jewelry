@@ -93,11 +93,11 @@
   var html =
     '<div aria-live="polite" aria-atomic="true" class="sr-only" id="live-region"></div>' +
     '<button class="aw-trigger" id="aw-trigger" aria-haspopup="dialog" aria-expanded="false" aria-controls="aw-panel" aria-label="פתח תפריט נגישות">' +
-      '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="4.5" r="2" fill="#FFFFFF"/><path d="M5 9h14M12 9v11M8 20l4-6 4 6" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+      '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="4.5" r="2" fill="#FFFFFF"/><path d="M5 9h14M12 9v5M8 20l4-6 4 6" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
     '</button>' +
     '<div class="aw-panel" id="aw-panel" role="dialog" aria-modal="false" aria-label="תפריט נגישות" tabindex="-1">' +
       '<div class="aw-header"><div>' +
-        '<div class="aw-header-title"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="4.5" r="2" fill="#0A0A0A"/><path d="M5 9h14M12 9v11M8 20l4-6 4 6" stroke="#0A0A0A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> תפריט נגישות</div>' +
+        '<div class="aw-header-title"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="4.5" r="2" fill="#0A0A0A"/><path d="M5 9h14M12 9v5M8 20l4-6 4 6" stroke="#0A0A0A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> תפריט נגישות</div>' +
         '<div class="aw-header-sub">WCAG 2.2 AA | תקן SI 5568</div>' +
       '</div><button class="aw-close" id="aw-close" aria-label="סגור תפריט נגישות">✕</button></div>' +
       '<div class="aw-body">' +

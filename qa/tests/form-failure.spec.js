@@ -27,6 +27,8 @@ for (const [name, fail] of Object.entries(FAILURES)) {
     await expect(page.locator('#contact-success')).toBeHidden();
     await expect(page.locator('#cf-first')).toHaveValue('בדיקה');
     await expect(page.locator('#cf-phone')).toHaveValue('0540000000');
+    // The form fades in on scroll; contrast is only meaningful once it is fully visible
+    await expect(page.locator('#contact-form')).toHaveCSS('opacity', '1');
     const a11y = await new AxeBuilder({ page }).include('#contact-error').analyze();
     expect(a11y.violations.map(v => v.id)).toEqual([]);
     broken = false;

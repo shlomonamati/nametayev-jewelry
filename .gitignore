@@ -24,3 +24,6 @@ skills-lock.json
 # Orchestrator (local secrets and working files)
 .env
 .orchestrator/
+
+# React islands (build output in assets/app is committed)
+ui/node_modules/

@@ -192,10 +192,9 @@
   </script>
 
   <!-- נגישות: Open Sans + Heebo for Hebrew -->
-  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;900&family=Frank+Ruhl+Libre:wght@700&display=swap" rel="stylesheet" />
 
   <!-- Three.js for 3D ring — defer for faster load -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
   <style>
     /* ── RESET & ROOT ── */
@@ -211,7 +210,7 @@
       --dark2: #161616;
       --dark3: #1E1E1E;
       --text-light: #EDE5D5;
-      --text-muted: #8A7A60;
+      --text-muted: #A8987B;
       --focus-ring: 3px solid #E8C96A;
       --radius: 10px;
     }
@@ -538,7 +537,7 @@
       gap: 0.3rem;
     }
     .about-badge-num { font-size: 2rem; font-weight: 900; color: var(--gold-dark); line-height: 1; }
-    .about-badge-label { font-size: 0.75rem; color: #8a7050; font-weight: 500; text-align: center; }
+    .about-badge-label { font-size: 0.85rem; color: #6b5535; font-weight: 500; text-align: center; }
     .about-photo-wrap {
       position: relative;
       flex-shrink: 0;
@@ -574,7 +573,7 @@
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      background: var(--gold-dark);
+      background: #7d6226;
       color: #fff;
       font-family: 'Heebo', sans-serif;
       font-size: 0.9rem;
@@ -591,7 +590,8 @@
     .about-btn:focus-visible { outline: 3px solid var(--gold-dark); outline-offset: 3px; }
 
     /* ── PORTFOLIO ── */
-    #portfolio { background: #F7F1E8; padding: 7rem 5%; }
+    #portfolio { background: #F7F1E8; padding: 6rem 5%; }
+    #portfolio .section-header { margin-bottom: 2.2rem; }
     .portfolio-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -649,6 +649,7 @@
     }
     @media (max-width: 480px) {
       .portfolio-grid { grid-template-columns: 1fr 1fr; }
+      .hero .hero-cta > * { padding-inline: 1.6rem; }
       .about-photo-frame { width: 220px; height: 270px; }
     }
 
@@ -811,17 +812,6 @@
     section { padding: 7rem 5%; }
 
     .section-header { text-align: center; margin-bottom: 4.5rem; }
-    .section-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      color: var(--gold);
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 4px;
-      text-transform: uppercase;
-      margin-bottom: 1rem;
-    }
     .section-header h2 {
       font-size: clamp(2rem, 4vw, 3.2rem);
       font-weight: 900;
@@ -986,7 +976,7 @@
       letter-spacing: -0.3px;
     }
     .service-card p {
-      color: #6B5F4A;
+      color: var(--text-muted);
       font-size: 0.9rem;
       font-weight: 400;
       line-height: 1.8;
@@ -1064,8 +1054,12 @@
       0%,100% { box-shadow: 0 4px 20px rgba(37,211,102,0.5); }
       50%      { box-shadow: 0 4px 32px rgba(37,211,102,0.85); }
     }
-    @media (max-width: 600px) {
+    /* The full label would cover the hero buttons on laptop screens */
+    @media (max-width: 1599px) {
       .whatsapp-btn span.wa-text { display: none; }
+      .whatsapp-btn { padding: 14px; border-radius: 50%; }
+    }
+    @media (max-width: 600px) {
       .whatsapp-btn { padding: 14px; border-radius: 50%; bottom: 16px; left: 16px; }
     }
 
@@ -1081,7 +1075,7 @@
       align-items: start;
     }
     .contact-info h3 { font-size: 1.6rem; font-weight: 800; color: #F0E8D8; margin-bottom: 1rem; }
-    .contact-info > p { color: #6B5F4A; font-size: 0.93rem; line-height: 1.85; margin-bottom: 2.2rem; }
+    .contact-info > p { color: var(--text-muted); font-size: 0.93rem; line-height: 1.85; margin-bottom: 2.2rem; }
 
     .contact-item {
       display: flex;
@@ -1582,14 +1576,6 @@
     .reveal-delay-3 { transition-delay: 0.36s; }
 
     /* Gold shimmer on section headers */
-    .section-tag {
-      background: linear-gradient(90deg, var(--gold) 0%, #fff8dc 40%, var(--gold) 80%);
-      background-size: 200% auto;
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      animation: shimmer 3s linear infinite;
-    }
 
     /* ── RESPONSIVE ── */
     @media (max-width: 900px) {
@@ -1613,6 +1599,8 @@
       .hero-cta { flex-direction: column; align-items: center; }
     }
   </style>
+  <link rel="stylesheet" href="/assets/app/gallery.css" />
+  <script type="module" src="/assets/app/gallery.js"></script>
 </head>
 <body>
 
@@ -1643,6 +1631,7 @@
     </button>
 
     <ul class="nav-links" id="nav-links" role="list">
+      <li><a href="#portfolio">תכשיטים</a></li>
       <li><a href="#services">שירותים</a></li>
       <li><a href="#process">תהליך</a></li>
       <li><a href="#articles">מאמרים</a></li>
@@ -1688,8 +1677,8 @@
           <button class="btn-primary" onclick="openModal()" aria-haspopup="dialog">
             <span>✦ אשמח לשמוע ממך!</span>
           </button>
-          <a href="#about" class="btn-outline" aria-label="למדו על הצורף">
-            קצת עליי ↓
+          <a href="#portfolio" class="btn-outline">
+            לגלריית התכשיטים
           </a>
         </div>
 
@@ -1712,31 +1701,115 @@
 
   </section>
 
-  <!-- BRAND FILM -->
-  <section class="brand-film" aria-label="סרטון המותג של נמטייב תכשיטים">
-    <div class="brand-film-inner">
-      <video class="brand-film-video" id="brand-film-video" muted loop playsinline preload="none" poster="images/logo-namatiev-web.webp" aria-label="הנפשת הלוגו של נמטייב תכשיטים">
-        <source data-src="images/namatiev-logo-animation.mp4" type="video/mp4" />
-      </video>
+  <!-- PORTFOLIO -->
+  <section id="portfolio" aria-labelledby="portfolio-heading">
+    <div class="section-header">
+      <h2 id="portfolio-heading">פרויקטים אחרונים</h2>
+      <p>כל תכשיט הוא יצירה ייחודית — הנה כמה דוגמאות מהסטודיו</p>
+      <div class="divider" aria-hidden="true"></div>
+    </div>
+    <!-- Enhanced by assets/app/gallery.js (source: ui/), which reads the pieces from this markup -->
+    <div id="gallery">
+    <div class="portfolio-grid" role="list">
+      <article data-type="ring" class="portfolio-item reveal" role="listitem" tabindex="0" aria-label="טבעת האלו משובצת יהלומים">
+        <img
+          src="images/portfolio-ring-halo.jpg"
+          alt="טבעת האלו זהב לבן משובצת יהלומים עגולים"
+          width="900" height="1200" loading="lazy" decoding="async"
+        />
+        <div class="portfolio-overlay" aria-hidden="true">
+          <div class="portfolio-overlay-name">טבעת האלו יהלומים</div>
+          <div class="portfolio-overlay-cat">זהב לבן, שיבוץ עוטר</div>
+        </div>
+      </article>
+
+      <article data-type="ring" class="portfolio-item reveal reveal-delay-1" role="listitem" tabindex="0" aria-label="טבעת סוליטר אובל זהב">
+        <img
+          src="images/portfolio-ring-oval.jpg"
+          alt="טבעת סוליטר זהב צהוב עם יהלום אובל"
+          width="900" height="1200" loading="lazy" decoding="async"
+        />
+        <div class="portfolio-overlay" aria-hidden="true">
+          <div class="portfolio-overlay-name">טבעת סוליטר אובל</div>
+          <div class="portfolio-overlay-cat">זהב צהוב, יהלום מרכזי</div>
+        </div>
+      </article>
+
+      <article data-type="earrings" class="portfolio-item reveal reveal-delay-2" role="listitem" tabindex="0" aria-label="עגילי טיפה תלויים על דוגמנית">
+        <img
+          src="images/portfolio-earring-model.jpg"
+          alt="דוגמנית עונדת עגיל טיפה יהלום בזהב לבן"
+          width="900" height="1200" loading="lazy" decoding="async"
+        />
+        <div class="portfolio-overlay" aria-hidden="true">
+          <div class="portfolio-overlay-name">עגילי טיפה תלויים</div>
+          <div class="portfolio-overlay-cat">יהלום אגס, זהב לבן</div>
+        </div>
+      </article>
+
+      <article data-type="earrings" class="portfolio-item reveal" role="listitem" tabindex="0" aria-label="עגילי יהלום בליטוש אגס">
+        <img
+          src="images/portfolio-earrings-pear.jpg"
+          alt="זוג עגילי יהלום כפולים בליטוש אגס"
+          width="900" height="1200" loading="lazy" decoding="async"
+        />
+        <div class="portfolio-overlay" aria-hidden="true">
+          <div class="portfolio-overlay-name">עגילי יהלום טיפה</div>
+          <div class="portfolio-overlay-cat">ליטוש אגס, ברק יוצא דופן</div>
+        </div>
+      </article>
+
+      <article data-type="ring" class="portfolio-item reveal reveal-delay-1" role="listitem" tabindex="0" aria-label="טבעת עם חריטת שם אישית">
+        <img
+          src="images/portfolio-ring-engraved.jpg"
+          alt="טבעת זהב עם חריטת שם ויהלום קטן"
+          width="900" height="1200" loading="lazy" decoding="async"
+        />
+        <div class="portfolio-overlay" aria-hidden="true">
+          <div class="portfolio-overlay-name">טבעת חריטה אישית</div>
+          <div class="portfolio-overlay-cat">חריטת שם, זהב צהוב</div>
+        </div>
+      </article>
+
+      <article data-type="necklace" class="portfolio-item reveal reveal-delay-2" role="listitem" tabindex="0" aria-label="שרשרת תליון יהלום אובל">
+        <img
+          src="images/portfolio-necklace-pendant.jpg"
+          alt="שרשרת זהב צהוב עם תליון יהלום אובל"
+          width="900" height="1200" loading="lazy" decoding="async"
+        />
+        <div class="portfolio-overlay" aria-hidden="true">
+          <div class="portfolio-overlay-name">שרשרת תליון אובל</div>
+          <div class="portfolio-overlay-cat">יהלום אובל, זהב צהוב</div>
+        </div>
+      </article>
+
+      <article data-type="bracelet" class="portfolio-item reveal" role="listitem" tabindex="0" aria-label="צמידי טניס משובצים יהלומים">
+        <img
+          src="images/portfolio-bracelets-tennis.jpg"
+          alt="ארבעה צמידי טניס משובצים יהלומים בגדלים שונים"
+          width="900" height="1200" loading="lazy" decoding="async"
+        />
+        <div class="portfolio-overlay" aria-hidden="true">
+          <div class="portfolio-overlay-name">צמידי טניס</div>
+          <div class="portfolio-overlay-cat">יהלומים מסביב, זוהר מושלם</div>
+        </div>
+      </article>
+
+      <article data-type="bracelet" class="portfolio-item reveal reveal-delay-1" role="listitem" tabindex="0" aria-label="צמיד זהב לגבר">
+        <img
+          src="images/portfolio-bracelet-gold.jpg"
+          alt="צמיד חוליות לגבר בשילוב זהב צהוב ולבן"
+          width="900" height="1200" loading="lazy" decoding="async"
+        />
+        <div class="portfolio-overlay" aria-hidden="true">
+          <div class="portfolio-overlay-name">צמיד זהב לגבר</div>
+          <div class="portfolio-overlay-cat">שילוב זהב צהוב ולבן</div>
+        </div>
+      </article>
+
+    </div>
     </div>
   </section>
-  <script>
-  (function(){
-    var v = document.getElementById('brand-film-video');
-    if (!v) return;
-    var src = v.querySelector('source');
-    var loaded = false;
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        if (e.isIntersecting){
-          if (!loaded && src && src.dataset.src){ src.src = src.dataset.src; v.load(); loaded = true; }
-          var p = v.play(); if (p && p.catch) p.catch(function(){});
-        } else { v.pause(); }
-      });
-    }, { threshold: 0.25 });
-    io.observe(v);
-  })();
-  </script>
 
   <!-- ABOUT -->
   <section id="about" aria-labelledby="about-heading">
@@ -1765,8 +1838,8 @@
           </div>
         </div>
 
-        <a href="#contact" class="about-btn" aria-label="עברו לטופס יצירת קשר">
-          לגלריה ולהצעות מותאמות ←
+        <a href="#contact" class="about-btn">
+          ספרו לי מה אתם מחפשים
         </a>
       </div>
 
@@ -1785,118 +1858,35 @@
     </div>
   </section>
 
-  <!-- PORTFOLIO -->
-  <section id="portfolio" aria-labelledby="portfolio-heading">
-    <div class="section-header">
-      <div class="section-tag" aria-hidden="true">✦ עבודות אחרונות ✦</div>
-      <h2 id="portfolio-heading">פרויקטים אחרונים</h2>
-      <p>כל תכשיט הוא יצירה ייחודית — הנה כמה דוגמאות מהסטודיו</p>
-      <div class="divider" aria-hidden="true"></div>
-    </div>
-    <div class="portfolio-grid" role="list">
-      <article class="portfolio-item reveal" role="listitem" tabindex="0" aria-label="טבעת האלו משובצת יהלומים">
-        <img
-          src="images/portfolio-ring-halo.jpg"
-          alt="טבעת האלו זהב לבן משובצת יהלומים עגולים"
-          width="900" height="1200" loading="lazy" decoding="async"
-        />
-        <div class="portfolio-overlay" aria-hidden="true">
-          <div class="portfolio-overlay-name">טבעת האלו יהלומים</div>
-          <div class="portfolio-overlay-cat">זהב לבן, שיבוץ עוטר</div>
-        </div>
-      </article>
-
-      <article class="portfolio-item reveal reveal-delay-1" role="listitem" tabindex="0" aria-label="טבעת סוליטר אובל זהב">
-        <img
-          src="images/portfolio-ring-oval.jpg"
-          alt="טבעת סוליטר זהב צהוב עם יהלום אובל"
-          width="900" height="1200" loading="lazy" decoding="async"
-        />
-        <div class="portfolio-overlay" aria-hidden="true">
-          <div class="portfolio-overlay-name">טבעת סוליטר אובל</div>
-          <div class="portfolio-overlay-cat">זהב צהוב, יהלום מרכזי</div>
-        </div>
-      </article>
-
-      <article class="portfolio-item reveal reveal-delay-2" role="listitem" tabindex="0" aria-label="עגילי טיפה תלויים על דוגמנית">
-        <img
-          src="images/portfolio-earring-model.jpg"
-          alt="דוגמנית עונדת עגיל טיפה יהלום בזהב לבן"
-          width="900" height="1200" loading="lazy" decoding="async"
-        />
-        <div class="portfolio-overlay" aria-hidden="true">
-          <div class="portfolio-overlay-name">עגילי טיפה תלויים</div>
-          <div class="portfolio-overlay-cat">יהלום אגס, זהב לבן</div>
-        </div>
-      </article>
-
-      <article class="portfolio-item reveal" role="listitem" tabindex="0" aria-label="עגילי יהלום בליטוש אגס">
-        <img
-          src="images/portfolio-earrings-pear.jpg"
-          alt="זוג עגילי יהלום כפולים בליטוש אגס"
-          width="900" height="1200" loading="lazy" decoding="async"
-        />
-        <div class="portfolio-overlay" aria-hidden="true">
-          <div class="portfolio-overlay-name">עגילי יהלום טיפה</div>
-          <div class="portfolio-overlay-cat">ליטוש אגס, ברק יוצא דופן</div>
-        </div>
-      </article>
-
-      <article class="portfolio-item reveal reveal-delay-1" role="listitem" tabindex="0" aria-label="טבעת עם חריטת שם אישית">
-        <img
-          src="images/portfolio-ring-engraved.jpg"
-          alt="טבעת זהב עם חריטת שם ויהלום קטן"
-          width="900" height="1200" loading="lazy" decoding="async"
-        />
-        <div class="portfolio-overlay" aria-hidden="true">
-          <div class="portfolio-overlay-name">טבעת חריטה אישית</div>
-          <div class="portfolio-overlay-cat">חריטת שם, זהב צהוב</div>
-        </div>
-      </article>
-
-      <article class="portfolio-item reveal reveal-delay-2" role="listitem" tabindex="0" aria-label="שרשרת תליון יהלום אובל">
-        <img
-          src="images/portfolio-necklace-pendant.jpg"
-          alt="שרשרת זהב צהוב עם תליון יהלום אובל"
-          width="900" height="1200" loading="lazy" decoding="async"
-        />
-        <div class="portfolio-overlay" aria-hidden="true">
-          <div class="portfolio-overlay-name">שרשרת תליון אובל</div>
-          <div class="portfolio-overlay-cat">יהלום אובל, זהב צהוב</div>
-        </div>
-      </article>
-
-      <article class="portfolio-item reveal" role="listitem" tabindex="0" aria-label="צמידי טניס משובצים יהלומים">
-        <img
-          src="images/portfolio-bracelets-tennis.jpg"
-          alt="ארבעה צמידי טניס משובצים יהלומים בגדלים שונים"
-          width="900" height="1200" loading="lazy" decoding="async"
-        />
-        <div class="portfolio-overlay" aria-hidden="true">
-          <div class="portfolio-overlay-name">צמידי טניס</div>
-          <div class="portfolio-overlay-cat">יהלומים מסביב, זוהר מושלם</div>
-        </div>
-      </article>
-
-      <article class="portfolio-item reveal reveal-delay-1" role="listitem" tabindex="0" aria-label="צמיד זהב לגבר">
-        <img
-          src="images/portfolio-bracelet-gold.jpg"
-          alt="צמיד חוליות לגבר בשילוב זהב צהוב ולבן"
-          width="900" height="1200" loading="lazy" decoding="async"
-        />
-        <div class="portfolio-overlay" aria-hidden="true">
-          <div class="portfolio-overlay-name">צמיד זהב לגבר</div>
-          <div class="portfolio-overlay-cat">שילוב זהב צהוב ולבן</div>
-        </div>
-      </article>
-
+  <!-- BRAND FILM -->
+  <section class="brand-film" aria-label="סרטון המותג של נמטייב תכשיטים">
+    <div class="brand-film-inner">
+      <video class="brand-film-video" id="brand-film-video" muted loop playsinline preload="none" poster="images/logo-namatiev-web.webp" aria-label="הנפשת הלוגו של נמטייב תכשיטים">
+        <source data-src="images/namatiev-logo-animation.mp4" type="video/mp4" />
+      </video>
     </div>
   </section>
+  <script>
+  (function(){
+    var v = document.getElementById('brand-film-video');
+    if (!v) return;
+    var src = v.querySelector('source');
+    var loaded = false;
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){
+          if (!loaded && src && src.dataset.src){ src.src = src.dataset.src; v.load(); loaded = true; }
+          var p = v.play(); if (p && p.catch) p.catch(function(){});
+        } else { v.pause(); }
+      });
+    }, { threshold: 0.25 });
+    io.observe(v);
+  })();
+  </script>
 
   <!-- SERVICES -->
   <section id="services" aria-labelledby="services-heading">
     <div class="section-header">
-      <div class="section-tag" aria-hidden="true">✦ מה אנחנו מציעים ✦</div>
       <h2 id="services-heading">שירותי הצורפות שלנו</h2>
       <p>מעיצוב ראשוני ועד למוצר הגמור — כל שלב נעשה באהבה ובמקצועיות</p>
       <div class="divider" aria-hidden="true"></div>
@@ -1974,7 +1964,6 @@
   <!-- PROCESS -->
   <section id="process" aria-labelledby="process-heading">
     <div class="section-header">
-      <div class="section-tag" aria-hidden="true">✦ איך זה עובד ✦</div>
       <h2 id="process-heading">תהליך העיצוב שלנו</h2>
       <p>ארבעה שלבים פשוטים מהחלום למציאות</p>
       <div class="divider" aria-hidden="true"></div>
@@ -2006,7 +1995,6 @@
   <!-- ARTICLES / מאמרים -->
   <section id="articles" aria-labelledby="articles-heading">
     <div class="section-header">
-      <div class="section-tag" aria-hidden="true">✦ ידע מקצועי ✦</div>
       <h2 id="articles-heading">מאמרים ומדריכים</h2>
       <p>מדריכים מקצועיים שיעזרו לכם לבחור נכון — מטבעות אירוסין ועד שרשראות זהב</p>
       <div class="divider" aria-hidden="true"></div>
@@ -2086,7 +2074,6 @@
   <!-- CONTACT -->
   <section id="contact" aria-labelledby="contact-heading">
     <div class="section-header">
-      <div class="section-tag" aria-hidden="true">✦ דברו איתנו ✦</div>
       <h2 id="contact-heading">יצירת קשר</h2>
       <p>מלאו את הפרטים ונחזור אליכם תוך 24 שעות</p>
       <div class="divider" aria-hidden="true"></div>
@@ -2260,7 +2247,7 @@
 <button class="aw-trigger" id="aw-trigger" aria-haspopup="dialog" aria-expanded="false" aria-controls="aw-panel" aria-label="פתח תפריט נגישות">
   <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
     <circle cx="12" cy="4.5" r="2" fill="#FFFFFF"/>
-    <path d="M5 9h14M12 9v11M8 20l4-6 4 6" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M5 9h14M12 9v5M8 20l4-6 4 6" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
   </svg>
 </button>
 
@@ -2269,7 +2256,7 @@
   <div class="aw-header">
     <div>
       <div class="aw-header-title">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="4.5" r="2" fill="#0A0A0A"/><path d="M5 9h14M12 9v11M8 20l4-6 4 6" stroke="#0A0A0A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="4.5" r="2" fill="#0A0A0A"/><path d="M5 9h14M12 9v5M8 20l4-6 4 6" stroke="#0A0A0A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         תפריט נגישות
       </div>
       <div class="aw-header-sub">WCAG 2.2 AA | תקן SI 5568</div>
@@ -2369,106 +2356,6 @@
 </div>
 
 <script>
-/* ── 3D HERO RING (Three.js) ── */
-(function() {
-  const canvas = document.getElementById('hero-canvas');
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!canvas || prefersReducedMotion || typeof THREE === 'undefined') return;
-
-  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-  renderer.setSize(canvas.offsetWidth, canvas.offsetHeight);
-  renderer.setClearColor(0x000000, 0);
-
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(45, canvas.offsetWidth / canvas.offsetHeight, 0.1, 100);
-  camera.position.set(0, 0, 5);
-
-  // Gold ring (torus)
-  const torusGeo = new THREE.TorusGeometry(1.5, 0.18, 32, 120);
-  const torusMat = new THREE.MeshStandardMaterial({
-    color: 0xC9A84C,
-    metalness: 0.95,
-    roughness: 0.1,
-    envMapIntensity: 1,
-  });
-  const torus = new THREE.Mesh(torusGeo, torusMat);
-  scene.add(torus);
-
-  // Smaller inner ring
-  const innerGeo = new THREE.TorusGeometry(1.1, 0.05, 16, 80);
-  const innerMat = new THREE.MeshStandardMaterial({ color: 0xE8C96A, metalness: 1, roughness: 0.05 });
-  const inner = new THREE.Mesh(innerGeo, innerMat);
-  scene.add(inner);
-
-  // Floating gem (octahedron)
-  const gemGeo = new THREE.OctahedronGeometry(0.22, 0);
-  const gemMat = new THREE.MeshStandardMaterial({ color: 0xffffff, metalness: 0.3, roughness: 0, transparent: true, opacity: 0.85 });
-  const gem = new THREE.Mesh(gemGeo, gemMat);
-  gem.position.set(0, 1.5, 0);
-  scene.add(gem);
-
-  // Lights
-  const ambientLight = new THREE.AmbientLight(0xffffff, 0.3);
-  scene.add(ambientLight);
-
-  const goldLight = new THREE.PointLight(0xC9A84C, 3, 12);
-  goldLight.position.set(3, 3, 3);
-  scene.add(goldLight);
-
-  const fillLight = new THREE.PointLight(0xffffff, 1.5, 10);
-  fillLight.position.set(-3, -2, 2);
-  scene.add(fillLight);
-
-  const rimLight = new THREE.PointLight(0x9A7A30, 2, 8);
-  rimLight.position.set(0, -4, -2);
-  scene.add(rimLight);
-
-  // Particle stars
-  const starGeo = new THREE.BufferGeometry();
-  const starCount = 180;
-  const positions = new Float32Array(starCount * 3);
-  for (let i = 0; i < starCount * 3; i++) {
-    positions[i] = (Math.random() - 0.5) * 14;
-  }
-  starGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-  const starMat = new THREE.PointsMaterial({ color: 0xC9A84C, size: 0.04, transparent: true, opacity: 0.6 });
-  scene.add(new THREE.Points(starGeo, starMat));
-
-  let mouseX = 0, mouseY = 0;
-  document.addEventListener('mousemove', e => {
-    mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
-    mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
-  });
-
-  let t = 0;
-  function animate() {
-    requestAnimationFrame(animate);
-    t += 0.008;
-
-    torus.rotation.x = mouseY * 0.4 + Math.sin(t * 0.5) * 0.15;
-    torus.rotation.y = t * 0.4 + mouseX * 0.4;
-    inner.rotation.x = -torus.rotation.x * 0.7;
-    inner.rotation.y = torus.rotation.y * 1.3;
-
-    gem.position.y = 1.5 + Math.sin(t * 1.2) * 0.08;
-    gem.rotation.y = t * 2;
-
-    goldLight.position.x = Math.sin(t) * 4;
-    goldLight.position.z = Math.cos(t) * 4;
-
-    renderer.render(scene, camera);
-  }
-  animate();
-
-  window.addEventListener('resize', () => {
-    const w = canvas.offsetWidth, h = canvas.offsetHeight;
-    renderer.setSize(w, h);
-    camera.aspect = w / h;
-    camera.updateProjectionMatrix();
-  });
-})();
-
 /* ── CUSTOM CURSOR ── */
 (function() {
   const cursor = document.getElementById('cursor');
@@ -2511,7 +2398,7 @@ window.addEventListener('scroll', () => {
 
 /* ── NAV ACTIVE LINK ── */
 (function() {
-  const sections = ['services','process','contact'].map(id => document.getElementById(id)).filter(Boolean);
+  const sections = ['portfolio','services','process','contact'].map(id => document.getElementById(id)).filter(Boolean);
   const links = document.querySelectorAll('.nav-links a');
   const obs = new IntersectionObserver(entries => {
     entries.forEach(e => {
