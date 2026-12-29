@@ -3,7 +3,7 @@
 Static site: one `index.html` (inline CSS/JS) + `articles/`, Hebrew RTL, deployed by Vercel from `main`.
 The jewelry gallery is a React island (Base UI): source in `ui/`, build with `cd ui && npm install && npm run build`, and commit `assets/app/` (Vercel runs no build). Pieces are edited in the `#gallery` markup in `index.html`, not in React.
 Leads go to Supabase (`contact_submissions`, private bucket `reference-images`); the `notify-lead` Edge Function emails Shlomi.
-Design rules: `STYLE-BUILD-GUIDE.md` (black hero, menu and footer; light sections; gold fills only on the main button and the logo; accessibility first, performance first). The accessibility menu is the official white-and-blue style.
+Design rules: `STYLE-BUILD-GUIDE.md`, section "העיצוב הנוכחי" (large photos, Bellefair headings, Assistant text, velvet/linen/satin backgrounds taken from the photos, champagne only on the main button; accessibility first, performance first). The guide pages share `articles/article.css`. The accessibility menu is the official white-and-blue style.
 
 ## AI orchestrator (runs here, in Claude Code, on the Pro plan — no paid API)
 - `/process-leads` — new leads → intake → design → pricing prep → QA gate. Stops before price.

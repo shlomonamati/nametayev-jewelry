@@ -10,24 +10,25 @@
 
   var style = document.createElement('style');
   style.textContent =
-    '.ck-notice{position:fixed;right:24px;bottom:24px;z-index:300;width:min(420px,calc(100vw - 32px));' +
+    '.ck-notice{position:fixed;left:96px;bottom:24px;z-index:300;width:min(420px,calc(100vw - 32px));' +
     'max-height:70vh;overflow-y:auto;box-sizing:border-box;padding:18px 20px;direction:rtl;text-align:right;' +
-    'background:#0F0F0F;color:#F5F0E6;border:1px solid #C9A84C;border-radius:14px;' +
-    'box-shadow:0 8px 32px rgba(0,0,0,.45);font-family:Heebo,sans-serif;font-size:.9rem;line-height:1.6}' +
+    'background:#221b18;color:#f3eeea;border-radius:2px;' +
+    'box-shadow:0 8px 32px rgba(0,0,0,.35);font-family:Assistant,Heebo,sans-serif;font-size:1rem;line-height:1.6}' +
     '.ck-notice[hidden]{display:none}' +
-    '.ck-notice h2{margin:0 0 6px;font-size:1.05rem;font-weight:700;color:#E8C96A}' +
+    '.ck-notice h2{margin:0 0 6px;font:400 1.6rem/1.15 Bellefair,"Frank Ruhl Libre",serif;color:inherit}' +
     '.ck-notice p{margin:0 0 10px;color:inherit}' +
     '.ck-notice ul{margin:0 0 12px;padding:0 18px 0 0;list-style:disc}' +
     '.ck-notice li{margin-bottom:6px}' +
     /* resets: the articles style their own FAQ <details> as white cards */
     '.ck-notice details{margin:0;padding:0;border:0;background:none;box-shadow:none}' +
-    '.ck-notice summary{cursor:pointer;color:#E8C96A;margin-bottom:10px;padding:0;font-weight:400;text-decoration:underline}' +
+    '.ck-notice summary{cursor:pointer;color:inherit;margin-bottom:10px;padding:0;font-weight:400;text-decoration:underline}' +
     '.ck-notice summary::after{content:none}' +
-    '.ck-notice button{min-height:44px;padding:8px 28px;border:0;border-radius:50px;background:#C9A84C;' +
-    'color:#0F0F0F;font:inherit;font-weight:700;cursor:pointer}' +
-    '.ck-notice button:hover{background:#E8C96A}' +
+    '.ck-notice button{min-height:44px;padding:8px 28px;border:0;border-radius:2px;background:#dcc196;' +
+    'color:#1c1614;font:inherit;font-weight:600;cursor:pointer}' +
+    '.ck-notice button:hover{background:#f0dcb9}' +
     '.ck-notice :focus-visible{outline:3px solid #fff;outline-offset:2px}' +
-    '@media(max-width:600px){.ck-notice{right:16px;bottom:84px;padding:14px 16px;max-height:60vh}}' +
+    /* on phones it sits under the menu, away from the main button */
+    '@media(max-width:800px){.ck-notice{left:16px;right:16px;width:auto;top:72px;bottom:auto;padding:14px 16px;max-height:60vh}}' +
     '@media print{.ck-notice{display:none}}';
   document.head.appendChild(style);
 

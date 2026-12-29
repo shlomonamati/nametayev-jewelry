@@ -94,11 +94,11 @@ function Gallery({ pieces }) {
           <Toggle key={value} value={value} className="gallery-filter">{label}</Toggle>
         ))}
       </ToggleGroup>
-      <p className="gallery-status" role="status">
+      <p className="sr-only" role="status">
         {shown.length === 1 ? 'מוצג תכשיט אחד' : `מוצגים ${shown.length} תכשיטים`}
       </p>
 
-      <ul className="portfolio-grid">
+      <ul className={filter === 'all' ? 'portfolio-grid' : 'portfolio-grid is-filtered'}>
         {shown.map((p, i) => (
           <li key={p.src}>
             <button type="button" className="portfolio-item" aria-haspopup="dialog" onClick={() => show(i)}>
