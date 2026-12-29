@@ -297,7 +297,7 @@
     /* ── ACTIONS ── */
     .btn-primary {
       display: inline-flex; align-items: center; justify-content: center;
-      min-height: 56px; padding: 0.8rem 2.2rem; border: 0; border-radius: 2px;
+      min-height: 48px; padding: 0.7rem 1.8rem; border: 0; border-radius: 2px;
       background: var(--champagne); color: #1c1614;
       font: 600 1.0625rem/1.2 var(--body); text-decoration: none; cursor: pointer;
       transition: background-color 0.2s;
@@ -437,23 +437,30 @@
 
     /* ── CONTACT ── */
     #contact { background: var(--velvet); }
-    #contact .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(3rem, 8vw, 9rem); }
-    .contact-side > p { color: var(--muted); font-size: 1.2rem; max-width: 26em; margin: 1.6rem 0 2rem; }
-    .contact-side address { font-style: normal; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 0.2rem; overflow-wrap: anywhere; }
-    .contact-side address a { display: inline-flex; align-items: center; min-height: 44px; color: var(--fg); text-decoration: none; text-underline-offset: 0.35em; text-decoration-thickness: 1px; }
-    .contact-side address a:hover { text-decoration-line: underline; }
-    .contact-side address .contact-phone { font-family: var(--display); font-size: clamp(2.2rem, 3.6vw, 3.4rem); line-height: 1.2; }
-    .contact-hours { color: var(--muted); margin-top: 0.6rem; }
-    @media (max-width: 800px) { #contact .wrap { grid-template-columns: 1fr; } }
+    /* Closed: a short invitation and the contact details. The button opens the form beside them (below, on phones). */
+    #contact .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 2rem clamp(3rem, 8vw, 9rem); padding-block: clamp(3rem, 5vw, 4.5rem); }
+    #contact .contact-side h2 { font-size: clamp(2.2rem, 3.6vw, 3.2rem); }
+    .contact-side > p { color: var(--muted); font-size: 1.125rem; max-width: 26em; margin: 0.8rem 0 1.4rem; }
+    .contact-form { grid-column: 2; grid-row: 1 / span 2; }
+    .contact-form:not([hidden]) + .contact-details { grid-column: 1; }
+    .form-toggle[aria-expanded="true"] { background: none; color: var(--fg); box-shadow: inset 0 0 0 1px #94867c; }
+    .contact-details address { font-style: normal; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 0.2rem; overflow-wrap: anywhere; }
+    .contact-details address a { display: inline-flex; align-items: center; min-height: 44px; color: var(--fg); text-decoration: none; text-underline-offset: 0.35em; text-decoration-thickness: 1px; }
+    .contact-details address a:hover { text-decoration-line: underline; }
+    .contact-details address .contact-phone { font-family: var(--display); font-size: 2rem; line-height: 1.2; }
+    .contact-hours { color: var(--muted); font-size: 1rem; margin-top: 0.4rem; }
+    @media (max-width: 800px) {
+      #contact .wrap { grid-template: none / minmax(0, 1fr); }
+      .contact-form, .contact-form:not([hidden]) + .contact-details { grid-column: 1; grid-row: auto; }
+    }
 
     /* ── FORMS ── */
     .contact-form { scroll-margin-top: 100px; }
-    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem; }
-    @media (max-width: 480px) { .form-row { grid-template-columns: 1fr; gap: 0; } }
-    .form-group { margin-bottom: 1.6rem; }
+    .form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem; }
+    .form-group { margin-bottom: 1rem; }
     .form-group label { display: block; color: var(--muted); font-size: 1rem; }
     .form-group input, .form-group textarea, .form-group select {
-      width: 100%; min-height: 48px; padding: 0.5rem 0; direction: rtl;
+      width: 100%; min-height: 44px; padding: 0.3rem 0; direction: rtl;
       background: transparent; color: var(--fg); font: 400 1.125rem/1.5 var(--body);
       border: 0; border-bottom: 1px solid #94867c; border-radius: 0; outline: none;
       -webkit-appearance: none; appearance: none; transition: border-color 0.2s, box-shadow 0.2s;
@@ -464,7 +471,7 @@
       cursor: pointer;
     }
     .form-group select option { background: var(--velvet-2); color: var(--fg); }
-    .form-group textarea { height: 110px; resize: vertical; }
+    .form-group textarea { height: 76px; resize: vertical; }
     .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--champagne); box-shadow: 0 1px 0 0 var(--champagne); }
     .form-group [aria-invalid="true"] { border-color: var(--error); box-shadow: 0 1px 0 0 var(--error); }
     .form-group input[type="file"] { padding: 0.6rem 0; font-size: 1rem; color: var(--muted); cursor: pointer; }
@@ -484,7 +491,7 @@
     .privacy-note { color: var(--muted); font-size: 1rem; line-height: 1.5; margin-bottom: 1rem; }
     .privacy-note a { color: var(--fg); text-underline-offset: 0.25em; text-decoration-thickness: 1px; }
     .form-submit { width: 100%; margin-top: 0.6rem; }
-    .form-hint { color: var(--muted); margin-bottom: 1.4rem; }
+    .form-hint { color: var(--muted); font-size: 1rem; margin-bottom: 0.8rem; }
     /* After a successful send the confirmation replaces the fields and stays */
     .success-msg { display: none; justify-items: start; gap: 0.7rem; font-size: 1.15rem; }
     .success-msg strong { font: 400 2.4rem/1.1 var(--display); word-spacing: -0.12em; }
@@ -517,18 +524,17 @@
 
     /* ── FOOTER ── */
     footer { background: var(--velvet); padding: 0 var(--gutter); }
-    .footer-inner { max-width: calc(1500px - 2 * var(--gutter)); margin-inline: auto; padding: 2.2rem 0 7rem; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem 2.4rem; }
-    .footer-logo { font-family: var(--display); font-size: 1.75rem; word-spacing: -0.12em; }
-    .footer-copy { color: var(--muted); font-size: 1rem; }
-    .footer-links, .footer-legal { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.6rem; }
-    .footer-links a, .a11y-statement { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); font: 400 1rem var(--body); text-decoration: none; background: none; border: 0; cursor: pointer; text-underline-offset: 0.35em; }
+    .footer-inner { max-width: calc(1500px - 2 * var(--gutter)); margin-inline: auto; padding: 0.8rem 0; padding-inline-end: 4rem; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 2rem; }
+    .footer-logo { font-family: var(--display); font-size: 1.35rem; word-spacing: -0.12em; }
+    .footer-copy { color: var(--muted); font: 400 0.95rem var(--body); word-spacing: normal; margin-inline-start: 0.6rem; }
+    .footer-links, .footer-legal { display: flex; flex-wrap: wrap; align-items: center; gap: 0 clamp(0.6rem, 3vw, 1.1rem); }
+    .footer-links a, .a11y-statement { display: inline-flex; align-items: center; min-height: 40px; padding: 0; color: var(--muted); font: 400 0.95rem var(--body); text-decoration: none; background: none; border: 0; cursor: pointer; text-underline-offset: 0.35em; }
     .footer-links a:hover, .a11y-statement:hover { color: var(--fg); text-decoration: underline; }
-    @media (min-width: 801px) { .footer-inner { padding-bottom: 2.2rem; padding-inline-end: 6rem; } }
 
     /* ── WHATSAPP ── */
     .whatsapp-btn {
       position: fixed; bottom: 24px; left: 24px; z-index: 300;
-      width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center;
+      width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center;
       background: #25D366; color: #fff; box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
     }
     @media (max-width: 600px) { .whatsapp-btn { bottom: 16px; left: 13px; } }
@@ -536,10 +542,10 @@
     /* ── ACCESSIBILITY WIDGET ── */
     .aw-trigger {
       position: fixed;
-      bottom: 88px;
+      bottom: 82px;
       left: 1.5rem;
       z-index: 400;
-      width: 54px; height: 54px;
+      width: 48px; height: 48px;
       border-radius: 50%;
       background: linear-gradient(135deg, #4A90E2, #1E5FD0);
       border: none;
@@ -732,7 +738,7 @@
 
     @media (max-width: 480px) {
       .aw-panel { left: 0.5rem; width: calc(100vw - 1rem); --aw-bottom: 144px; }
-      .aw-trigger { left: 0.8rem; bottom: 80px; }
+      .aw-trigger { left: 0.8rem; bottom: 74px; }
     }
   </style>
   <link rel="stylesheet" href="/assets/app/gallery.css" />
@@ -1032,12 +1038,7 @@
       <div class="contact-side">
         <h2 id="contact-heading">ספרו לי מה אתם מחפשים</h2>
         <p>יש לכם רעיון מגובש, או רק התחלה של אחד? השאירו פרטים ונחזור אליכם תוך 24 שעות.</p>
-        <address>
-          <a class="contact-phone" href="tel:+972542985027" dir="ltr">054-2985027</a>
-          <a href="mailto:shlomonamati@gmail.com">shlomonamati@gmail.com</a>
-          <a href="https://maps.google.com/?q=בורסת+היהלומים+רמת+גן+ישראל" target="_blank" rel="noopener noreferrer">הבורסה, רמת גן (מפה)</a>
-        </address>
-        <p class="contact-hours">ראשון עד חמישי 08:00–19:00<br />שישי 08:00–14:30</p>
+        <button type="button" class="btn-primary form-toggle" id="form-toggle" aria-expanded="true" aria-controls="contact-form" hidden>סגירת הטופס</button>
       </div>
 
       <form class="contact-form" id="contact-form" onsubmit="handleSubmit(event, 'contact-success')" novalidate aria-label="טופס יצירת קשר">
@@ -1103,6 +1104,14 @@
         </div>
       </form>
 
+      <div class="contact-details">
+        <address>
+          <a class="contact-phone" href="tel:+972542985027" dir="ltr">054-2985027</a>
+          <a href="mailto:shlomonamati@gmail.com">shlomonamati@gmail.com</a>
+          <a href="https://maps.google.com/?q=בורסת+היהלומים+רמת+גן+ישראל" target="_blank" rel="noopener noreferrer">הבורסה, רמת גן (מפה)</a>
+        </address>
+        <p class="contact-hours">ראשון עד חמישי 08:00–19:00<br />שישי 08:00–14:30</p>
+      </div>
     </div>
   </section>
 
@@ -1111,7 +1120,7 @@
 <!-- ── FOOTER ── -->
 <footer role="contentinfo">
   <div class="footer-inner">
-    <div class="footer-logo">נמטייב תכשיטים</div>
+    <div class="footer-logo">נמטייב תכשיטים <span class="footer-copy">© 2026</span></div>
     <nav class="footer-links" aria-label="קישורים בתחתית הדף">
       <a href="#portfolio">תכשיטים</a>
       <a href="#services">שירותים</a>
@@ -1120,7 +1129,6 @@
       <a href="#contact">צרו קשר</a>
     </nav>
     <div class="footer-legal">
-      <span class="footer-copy">© 2026 נמטייב תכשיטים</span>
       <a class="a11y-statement" href="/privacy.html">מדיניות פרטיות</a>
       <button type="button" class="a11y-statement" onclick="showA11yStatement()">הצהרת נגישות</button>
       <button type="button" class="a11y-statement" data-cookie-notice>מידע על עוגיות</button>
@@ -1541,10 +1549,31 @@ function newInquiry(form, focus = true) {
   if (focus) form.querySelector('input').focus();
 }
 
+/* ── CONTACT FORM ── folded behind a button; the service links and the gallery open it too.
+   Without JavaScript the form simply stays open. */
+const contactForm = document.getElementById('contact-form');
+const formToggle = document.getElementById('form-toggle');
+function showContactForm(open = true) {
+  contactForm.hidden = !open;
+  formToggle.setAttribute('aria-expanded', open);
+  formToggle.textContent = open ? 'סגירת הטופס' : 'להשארת פרטים';
+}
+formToggle.hidden = false;
+showContactForm(location.hash === '#contact-form');
+formToggle.addEventListener('click', () => {
+  const open = contactForm.hidden;
+  showContactForm(open);
+  if (!open) return;
+  if (contactForm.classList.contains('sent')) newInquiry(contactForm, false);
+  document.getElementById('cf-first').focus({ preventScroll: true });
+  contactForm.scrollIntoView({ block: 'start' });
+});
+
 /* ── SERVICES ── a click opens the contact form about that service */
 document.querySelectorAll('.service a').forEach(link => {
   link.addEventListener('click', () => {
-    const form = document.getElementById('contact-form');
+    const form = contactForm;
+    showContactForm();
     if (form.classList.contains('sent')) newInquiry(form, false);
     const message = document.getElementById('cf-msg');
     if (link.dataset.type) document.getElementById('cf-type').value = link.dataset.type;

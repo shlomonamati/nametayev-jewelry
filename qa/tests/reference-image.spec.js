@@ -32,6 +32,7 @@ async function mockSupabase(page) {
 }
 
 async function fillRequired(page) {
+  if (await page.locator('#contact-form').isHidden()) await page.click('#form-toggle');
   await page.fill('#cf-first', 'בדיקה');
   await page.fill('#cf-phone', '0540000000');
 }
@@ -43,6 +44,7 @@ test.beforeEach(async ({ page }) => {
 test('AC-1: choosing a valid image shows a preview with a remove button', async ({ page }) => {
   await mockSupabase(page);
   await page.goto('/');
+  await page.click('#form-toggle');
   const input = page.locator('#cf-image');
   await input.setInputFiles(png());
   const preview = page.locator('#cf-image-preview');
@@ -69,6 +71,7 @@ test('AC-2: submitting with an image uploads it and saves image_path on the lead
 test('AC-3: a file over 15MB or of another type is rejected with a Hebrew error', async ({ page }) => {
   const calls = await mockSupabase(page);
   await page.goto('/');
+  await page.click('#form-toggle');
   const input = page.locator('#cf-image');
   await input.setInputFiles(png(15 * 1024 * 1024 + 1));
   await expect(page.locator('#cf-image-err')).toBeVisible();
@@ -126,6 +129,7 @@ test('AC-4b: a failed image upload never loses the lead', async ({ page }) => {
 test('AC-5: the field has a clear label, is keyboard reachable, and has no axe violations', async ({ page }) => {
   await mockSupabase(page);
   await page.goto('/');
+  await page.click('#form-toggle');
   const input = page.getByLabel('תמונת השראה (לא חובה)').first();
   await expect(input).toHaveAttribute('id', 'cf-image');
   await page.locator('#cf-msg').focus();

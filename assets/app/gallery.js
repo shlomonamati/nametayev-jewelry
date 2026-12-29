@@ -12357,7 +12357,7 @@ if (rl) {
 						finalFocus: function() {
 							if (!s.current) return !0;
 							let e = document.getElementById("cf-first");
-							return document.getElementById("contact-form")?.classList.remove("sent"), document.getElementById("contact-form")?.scrollIntoView({ block: "start" }), e ?? !0;
+							return window.showContactForm?.(), document.getElementById("contact-form")?.classList.remove("sent"), document.getElementById("contact-form")?.scrollIntoView({ block: "start" }), e ?? !0;
 						},
 						children: [
 							/* @__PURE__ */ B.jsxs("div", {

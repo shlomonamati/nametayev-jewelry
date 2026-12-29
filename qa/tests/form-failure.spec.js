@@ -16,6 +16,7 @@ for (const [name, fail] of Object.entries(FAILURES)) {
     let broken = true;
     await page.route('**/rest/v1/contact_submissions', r => broken ? fail(r) : r.fulfill({ status: 201, body: '' }));
     await page.goto('/');
+    await page.click('#form-toggle');
     await page.fill('#cf-first', 'בדיקה');
     await page.fill('#cf-phone', '0540000000');
     const submit = page.locator('#contact-form [type="submit"]');

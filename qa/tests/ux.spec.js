@@ -131,3 +131,49 @@ test('every photo on the page really loads', async ({ page }) => {
     await expect.poll(() => photos.nth(i).evaluate(el => el.naturalWidth), { message: await photos.nth(i).getAttribute('src') }).toBeGreaterThan(0);
   }
 });
+
+test('the contact form is folded behind a button, and the page end is short', async ({ page }, info) => {
+  const form = page.locator('#contact-form');
+  const toggle = page.locator('#form-toggle');
+  await expect(form).toBeHidden();
+  await expect(toggle).toHaveText('להשארת פרטים');
+  const height = sel => page.locator(sel).evaluate(e => e.getBoundingClientRect().height);
+  expect(await height('#contact')).toBeLessThan(info.project.name === 'mobile' ? 600 : 450);
+  expect(await height('footer')).toBeLessThan(240);
+
+  await toggle.click();
+  await expect(form).toBeVisible();
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+  await expect(page.locator('#cf-first')).toBeFocused();
+  await expect(page.locator('#cf-first')).toBeInViewport();
+  await page.fill('#cf-first', 'בדיקה');
+  await toggle.click();
+  await expect(form).toBeHidden();
+  await toggle.click();
+  await expect(page.locator('#cf-first')).toHaveValue('בדיקה');
+});
+
+test("the cookie notice steps aside while the form is being filled", async ({ page }) => {
+  await page.evaluate(() => localStorage.removeItem("cookie-notice-ack"));
+  await page.locator("footer [data-cookie-notice]").click();
+  await expect(page.locator(".ck-notice")).toBeVisible();
+  await page.locator("#form-toggle").focus();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("#cf-first")).toBeFocused();
+  await expect(page.locator(".ck-notice")).toBeHidden();
+  await page.locator("#form-toggle").focus();
+  await expect(page.locator(".ck-notice")).toBeVisible();
+});
+
+test('the floating buttons never cover the footer links', async ({ page }) => {
+  await page.evaluate(() => window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }));
+  const covered = await page.evaluate(() => {
+    const box = e => e.getBoundingClientRect();
+    const floats = [...document.querySelectorAll('.whatsapp-btn, .aw-trigger')].map(box);
+    return [...document.querySelectorAll('footer a, footer button')].filter(e => {
+      const a = box(e);
+      return floats.some(b => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom);
+    }).map(e => e.textContent);
+  });
+  expect(covered).toEqual([]);
+});
