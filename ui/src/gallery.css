@@ -32,7 +32,7 @@
 .piece[data-starting-style], .piece[data-ending-style] { opacity: 0; }
 .piece[data-starting-style], .piece[data-ending-style] { transform: translateY(12px); }
 
-.piece-photo { position: relative; min-height: 0; background: #d9d5d1; }
+.piece-photo { position: relative; min-height: 0; background: #d9d5d1; touch-action: pan-y pinch-zoom; }
 .piece-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .piece-nav, .piece-close {
   position: absolute; display: grid; place-items: center; width: 44px; height: 44px; padding: 0;
@@ -41,6 +41,7 @@
 .piece-nav { bottom: 16px; }
 .piece-prev { right: 16px; }
 .piece-next { right: 68px; }
+.piece-count { position: absolute; bottom: 16px; left: 16px; display: grid; place-items: center; min-height: 44px; padding: 0 0.9rem; background: #f3f1ef; }
 .piece-close { top: 12px; left: 12px; }
 .piece-nav:hover, .piece-close:hover { background: #fff; }
 
