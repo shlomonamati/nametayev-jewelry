@@ -52,3 +52,7 @@ test('on a first visit the cookie notice does not cover the main button', async 
     await context.close();
   }
 });
+
+test('the opening shows one photo, with nothing laid over it', async ({ page }) => {
+  await expect(page.locator('.hero-photo > *')).toHaveCount(1);
+});
