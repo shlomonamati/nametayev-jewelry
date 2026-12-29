@@ -303,7 +303,7 @@
     }
 
     /* ── NAV ── */
-    nav {
+    #main-nav {
       position: fixed;
       top: 0; left: 0; right: 0;
       z-index: 200;
@@ -317,7 +317,7 @@
       border-bottom: 1px solid rgba(201,168,76,0.18);
       transition: padding 0.3s, background 0.3s, box-shadow 0.3s;
     }
-    nav::after {
+    #main-nav::after {
       content: '';
       position: absolute;
       bottom: 0; left: 5%; right: 5%;
@@ -325,7 +325,7 @@
       background: linear-gradient(90deg, transparent, rgba(201,168,76,0.4), transparent);
       pointer-events: none;
     }
-    nav.scrolled {
+    #main-nav.scrolled {
       padding: 0.8rem 5%;
       background: rgba(6,5,3,0.98);
       box-shadow: 0 4px 40px rgba(0,0,0,0.5);
@@ -360,7 +360,7 @@
       display: block;
       border-radius: 8px;
     }
-    nav.scrolled .logo-img { height: 40px; width: 40px; }
+    #main-nav.scrolled .logo-img { height: 40px; width: 40px; }
     @media (max-width: 600px) { .logo-img { height: 38px; width: 38px; } }
 
     /* ── BRAND FILM ── */
@@ -1205,6 +1205,8 @@
       padding: 0.4rem 0.8rem; cursor: pointer;
     }
     .file-remove:hover, .file-remove:focus-visible { border-color: var(--gold); color: var(--gold); outline: none; }
+    .privacy-note { color: #b8ab8c; font-size: 0.8rem; line-height: 1.6; margin: 0.4rem 0 0.6rem; }
+    .privacy-note a { color: var(--gold); text-decoration: underline; }
     .form-submit { width: 100%; margin-top: 0.5rem; padding: 1.1rem; font-size: 1rem; }
 
     /* ── ACCESSIBILITY WIDGET ── */
@@ -2160,6 +2162,7 @@
           </div>
           <span class="field-error" id="cf-image-err" role="alert">ניתן להעלות רק JPG, PNG או WEBP עד 15MB</span>
         </div>
+        <p class="privacy-note">הפרטים ישמשו לחזרה אליכם ולהכנת הצעה, ויעברו לספקים שמסייעים לנו בכך. אין חובה חוקית למסור אותם. <a href="/privacy.html" target="_blank" rel="noopener">מדיניות הפרטיות (נפתח בחלון חדש)</a></p>
         <button type="submit" class="btn-primary form-submit" aria-label="שליחת הטופס">
           <span>✦ שלחו פרטים</span>
         </button>
@@ -2182,6 +2185,7 @@
       <a href="#process">תהליך</a>
       <a href="#articles">מאמרים</a>
       <a href="#contact">צרו קשר</a>
+      <a href="/privacy.html">מדיניות פרטיות</a>
     </nav>
     <p class="footer-copy">
       © 2024 <span>נמטייב תכשיטים</span> · כל הזכויות שמורות · עיצוב תכשיטים בעיצוב אישי
@@ -2231,6 +2235,7 @@
         </div>
         <span class="field-error" id="m-image-err" role="alert">ניתן להעלות רק JPG, PNG או WEBP עד 15MB</span>
       </div>
+      <p class="privacy-note">הפרטים ישמשו לחזרה אליכם ולהכנת הצעה, ויעברו לספקים שמסייעים לנו בכך. אין חובה חוקית למסור אותם. <a href="/privacy.html" target="_blank" rel="noopener">מדיניות הפרטיות (נפתח בחלון חדש)</a></p>
       <button type="submit" class="btn-primary form-submit" aria-label="שליחת הפרטים">
         <span>✦ שלחו פרטים</span>
       </button>

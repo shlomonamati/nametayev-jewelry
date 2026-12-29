@@ -21,6 +21,7 @@
     '.ck-notice li{margin-bottom:6px}' +
     /* resets: the articles style their own FAQ <details> as white cards */
     '.ck-notice details{margin:0;padding:0;border:0;background:none;box-shadow:none}' +
+    '.ck-notice a{color:#E8C96A;text-decoration:underline}' +
     '.ck-notice summary{cursor:pointer;color:#E8C96A;margin-bottom:10px;padding:0;font-weight:400;text-decoration:underline}' +
     '.ck-notice summary::after{content:none}' +
     '.ck-notice button{min-height:44px;padding:8px 28px;border:0;border-radius:50px;background:#C9A84C;' +
@@ -44,7 +45,8 @@
     '<li><strong>אישור ההודעה הזו</strong> – כדי שלא תוצג שוב.</li>' +
     '<li><strong>שירותים חיצוניים</strong> – גופנים וקוד תצוגה נטענים מ-Google Fonts ומ-Cloudflare, ' +
     'שמקבלים לשם כך את כתובת ה-IP שלכם.</li>' +
-    '</ul><p>המידע נשמר במכשיר שלכם (Local Storage), ואפשר למחוק אותו בכל עת דרך הגדרות הדפדפן.</p></details>' +
+    '</ul><p>המידע נשמר במכשיר שלכם (Local Storage), ואפשר למחוק אותו בכל עת דרך הגדרות הדפדפן. ' +
+    '<a href="/privacy.html">מדיניות הפרטיות</a></p></details>' +
     '<button type="button">הבנתי</button>';
 
   box.querySelector('button').addEventListener('click', function () {

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>מדיניות פרטיות | נמטייב תכשיטים</title>
+  <meta name="description" content="איזה מידע נאסף באתר נמטייב תכשיטים, למה הוא משמש, למי הוא נמסר ומהן הזכויות שלכם." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://namatievjewllery.com/privacy.html" />
+  <link rel="icon" type="image/webp" href="https://namatievjewllery.com/images/favicon-namatiev.webp" />
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;900&family=Frank+Ruhl+Libre:wght@500;700;900&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --gold: #C9A84C;
+      --gold-light: #E8C96A;
+      --gold-dark: #9A7A30;
+      --black: #080808;
+      --dark: #0F0F0F;
+      --dark2: #161616;
+      --ink: #1C2734;
+      --ink-soft: #43505e;
+      --paper: #FBF9F4;
+      --paper-card: #ffffff;
+      --line: #ece6d8;
+      --link: #8a6a1f;
+      --radius: 14px;
+      --maxread: 760px;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Heebo', sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.85;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--gold-light); outline-offset: 3px; }
+    img { max-width: 100%; height: auto; display: block; }
+
+    /* NAV */
+    header { position: sticky; top: 0; z-index: 50; background: rgba(8,8,8,0.92); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(201,168,76,0.18); }
+    nav { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 1.05rem 5%; }
+    .logo { font-weight: 900; font-size: 1.25rem; color: #fff; text-decoration: none; letter-spacing: 0.5px; }
+    .logo span { color: var(--gold); }
+    .nav-links { display: flex; gap: 1.6rem; list-style: none; }
+    .nav-links a { color: #EDE5D5; text-decoration: none; font-size: 0.92rem; font-weight: 500; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--gold); }
+    @media (max-width: 640px) { .nav-links { gap: 1rem; } .nav-links li:nth-child(2) { display: none; } }
+
+    /* HERO */
+    .article-hero { background: linear-gradient(160deg, #0c0c0c, #15130c 60%, #0c0c0c); color: #fff; padding: 4.5rem 5% 4rem; text-align: center; border-bottom: 1px solid rgba(201,168,76,0.2); }
+    .breadcrumbs { max-width: var(--maxread); margin: 0 auto 1.6rem; font-size: 0.8rem; color: #b8ab8c; }
+    .breadcrumbs a { color: var(--gold); text-decoration: none; }
+    .breadcrumbs a:hover { text-decoration: underline; }
+    .kicker { display: inline-block; color: var(--gold); font-size: 0.74rem; font-weight: 700; letter-spacing: 4px; text-transform: uppercase; margin-bottom: 1rem; }
+    .article-hero h1 { font-family: 'Frank Ruhl Libre', serif; font-size: clamp(1.9rem, 5vw, 3.2rem); font-weight: 900; line-height: 1.18; max-width: 900px; margin: 0 auto 1.2rem; }
+    .article-hero h1 em { font-style: normal; background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-dark)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    .article-meta { color: #b8ab8c; font-size: 0.9rem; display: flex; gap: 1.2rem; justify-content: center; flex-wrap: wrap; }
+    .article-meta span { display: inline-flex; align-items: center; gap: 0.4rem; }
+
+    /* ARTICLE BODY */
+    .article-wrap { max-width: var(--maxread); margin: 0 auto; padding: 3.5rem 5% 2rem; }
+    .article-wrap p { margin: 0 0 1.35rem; font-size: 1.075rem; color: var(--ink-soft); }
+    .article-wrap h2 { font-family: 'Frank Ruhl Libre', serif; font-size: clamp(1.5rem, 3.5vw, 2.1rem); color: var(--ink); margin: 3rem 0 1.1rem; line-height: 1.25; padding-bottom: 0.6rem; border-bottom: 2px solid var(--gold); display: inline-block; }
+    .article-wrap h3 { font-size: 1.22rem; color: var(--ink); margin: 2rem 0 0.7rem; font-weight: 700; }
+    .article-wrap ul { margin: 0 0 1.6rem; padding-right: 0; list-style: none; }
+    .article-wrap ul li { position: relative; padding-right: 1.8rem; margin-bottom: 0.85rem; font-size: 1.05rem; color: var(--ink-soft); }
+    .article-wrap ul li::before { content: '✦'; position: absolute; right: 0; top: 0.1rem; color: var(--gold); font-size: 0.85rem; }
+    .article-wrap strong { color: var(--ink); font-weight: 700; }
+    figure { margin: 2.4rem 0; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); box-shadow: 0 12px 40px rgba(28,39,52,0.08); }
+    figure img { border-radius: var(--radius); }
+    .hero-video { width: 100%; height: auto; display: block; border-radius: var(--radius); background: #0c0c0c; }
+
+    /* CHECKLIST CALLOUT */
+    .callout { background: var(--paper-card); border: 1px solid var(--line); border-right: 4px solid var(--gold); border-radius: var(--radius); padding: 1.6rem 1.8rem; margin: 2rem 0; box-shadow: 0 8px 30px rgba(28,39,52,0.06); }
+    .callout h3 { margin-top: 0; }
+
+    /* FAQ */
+    .faq { margin: 1.5rem 0; }
+    details { border: 1px solid var(--line); border-radius: 12px; margin-bottom: 0.85rem; overflow: hidden; background: var(--paper-card); }
+    summary { padding: 1.05rem 1.4rem; cursor: pointer; font-weight: 600; color: var(--ink); list-style: none; position: relative; padding-left: 2.6rem; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: '+'; position: absolute; left: 1.2rem; top: 50%; transform: translateY(-50%); color: var(--gold); font-size: 1.5rem; font-weight: 300; transition: transform 0.2s; }
+    details[open] summary::after { transform: translateY(-50%) rotate(45deg); }
+    details > div { padding: 0 1.4rem 1.2rem; color: var(--ink-soft); }
+
+    /* CTA */
+    .article-cta { background: linear-gradient(160deg, #0c0c0c, #15130c); color: #fff; text-align: center; padding: 3.5rem 5%; margin-top: 3rem; }
+    .article-cta h2 { font-family: 'Frank Ruhl Libre', serif; font-size: clamp(1.6rem, 4vw, 2.4rem); margin-bottom: 0.8rem; border: 0; }
+    .article-cta p { color: #cabf9f; max-width: 560px; margin: 0 auto 2rem; }
+    .btn-gold { display: inline-flex; align-items: center; gap: 0.6rem; background: linear-gradient(135deg, #E8C96A, #C9A84C 50%, #A8873A); color: #0D0B07; font-weight: 800; padding: 1rem 2.4rem; border-radius: 50px; text-decoration: none; letter-spacing: 0.5px; box-shadow: 0 8px 30px rgba(201,168,76,0.4); transition: transform 0.25s, box-shadow 0.3s; }
+    .btn-gold:hover { transform: translateY(-3px); box-shadow: 0 14px 44px rgba(201,168,76,0.55); color: #0D0B07; }
+
+    /* FOOTER */
+    footer { background: #060606; color: #8A7A60; text-align: center; padding: 2.4rem 5%; border-top: 1px solid rgba(201,168,76,0.15); }
+    .footer-logo { font-weight: 900; color: #fff; font-size: 1.1rem; margin-bottom: 0.6rem; }
+    .footer-logo span { color: var(--gold); }
+    footer a { color: #b8ab8c; text-decoration: none; margin: 0 0.6rem; font-size: 0.9rem; }
+    footer a:hover { color: var(--gold); }
+    .footer-copy { font-size: 0.8rem; margin-top: 0.9rem; }
+
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  </style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <a href="/" class="logo">נמטייב <span>תכשיטים</span></a>
+    <ul class="nav-links">
+      <li><a href="/#services">שירותים</a></li>
+      <li><a href="/#portfolio">עבודות</a></li>
+      <li><a href="/#articles">מאמרים</a></li>
+      <li><a href="/#contact">צרו קשר</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <div class="article-hero">
+    <h1>מדיניות פרטיות</h1>
+    <div class="article-meta"><span>עודכן: דצמבר 2026</span></div>
+  </div>
+
+  <article class="article-wrap">
+    <p>עמוד זה מסביר איזה מידע נאסף כשאתם גולשים באתר או פונים אלינו, למה הוא משמש, למי הוא נמסר ומהן הזכויות שלכם. "אנחנו" הם נמטייב תכשיטים, שבבעלות שלומי נמטייב.</p>
+
+    <h2>מי אחראי למידע</h2>
+    <p>שלומי נמטייב, נמטייב תכשיטים, הבורסה 1, רמת גן.<br>
+    טלפון: <a href="tel:+972542985027">054-2985027</a> · אימייל: <a href="mailto:shlomonamati@gmail.com">shlomonamati@gmail.com</a></p>
+
+    <h2>איזה מידע נאסף</h2>
+    <ul>
+      <li><strong>מידע שאתם מוסרים בטופס:</strong> שם וטלפון, ואם בחרתם למלא גם שם משפחה, אימייל, סוג התכשיט, תוכן ההודעה ותמונת השראה.</li>
+      <li><strong>מידע שאתם מוסרים בוואטסאפ, בטלפון או באימייל:</strong> פרטי הקשר ותוכן הפנייה.</li>
+      <li><strong>מידע טכני:</strong> כתובת IP ופרטי דפדפן, שמתקבלים אצל ספקי האחסון והתצוגה של האתר בזמן הגלישה.</li>
+      <li><strong>הגדרות בדפדפן:</strong> העדפות הנגישות שלכם ואישור הודעת העוגיות. הן נשמרות במכשיר שלכם (Local Storage) ואינן נשלחות אלינו.</li>
+    </ul>
+    <p>אין באתר עוגיות פרסום או כלי מעקב.</p>
+
+    <h2>האם חובה למסור את המידע</h2>
+    <p>לא. אין חובה חוקית למסור לנו מידע, והדבר תלוי ברצונכם ובהסכמתכם. בלי שם וטלפון לא נוכל לחזור אליכם דרך הטופס, אבל אפשר תמיד להתקשר. אנא אל תכתבו בטופס מידע רגיש שאינו נחוץ לפנייה, ואל תצרפו תמונות של אנשים אחרים בלי הסכמתם.</p>
+
+    <h2>למה המידע משמש</h2>
+    <ul>
+      <li>חזרה אליכם ומענה לפנייה.</li>
+      <li>הכנת הצעת עיצוב ומחיר, וביצוע ההזמנה אם תחליטו להזמין.</li>
+      <li>עמידה בחובות חוקיות וטיפול במחלוקות, אם יהיו.</li>
+    </ul>
+    <p>איננו מוכרים את המידע, ואיננו משתמשים בו לשליחת דיוור פרסומי.</p>
+
+    <h2>למי המידע נמסר</h2>
+    <p>אנחנו נעזרים בספקים שמעבדים את המידע לצורך הפעלת האתר והטיפול בפנייה:</p>
+    <ul>
+      <li><strong>Supabase:</strong> שמירת הפניות והתמונות, בשרתים באירלנד.</li>
+      <li><strong>Resend ו-Google (Gmail):</strong> שליחה וקבלה של הודעת האימייל שמודיעה לנו על פנייה חדשה.</li>
+      <li><strong>Anthropic (Claude):</strong> כלי בינה מלאכותית שעשוי לסייע לנו לסכם את הפנייה ולהציע רעיונות עיצוב. לשם כך עשויים לעבור אליו פרטי הפנייה והתמונה. את המחיר קובע אדם, וההצעה נשלחת אליכם על ידי אדם.</li>
+      <li><strong>Vercel, Google Fonts ו-Cloudflare:</strong> אחסון האתר והצגתו. ספקים אלה מקבלים מידע טכני, כמו כתובת IP.</li>
+      <li><strong>WhatsApp (Meta):</strong> אם אתם פונים אלינו בוואטסאפ או כשאנחנו משיבים לכם שם.</li>
+    </ul>
+    <p>חלק מהספקים פועלים מחוץ לישראל, ולכן המידע עשוי לעבור לחו"ל ולהישמר שם. מעבר לכך נמסור מידע רק אם החוק מחייב אותנו, או אם הדבר נדרש להגנה על זכויותינו בהליך משפטי.</p>
+
+    <h2>כמה זמן המידע נשמר</h2>
+    <p>אנחנו שומרים את המידע כל עוד הוא נחוץ לטיפול בפנייה או בהזמנה, ולאחר מכן ככל שהחוק מחייב, למשל לצורכי הנהלת חשבונות. אפשר לבקש מחיקה מוקדמת יותר, כמוסבר בהמשך.</p>
+
+    <h2>איך המידע מוגן</h2>
+    <p>התקשורת עם האתר מוצפנת. הפניות והתמונות נשמרות באחסון שאינו פתוח לציבור. עם זאת, אין מערכת שחסינה לחלוטין, ולכן איננו יכולים להבטיח הגנה מוחלטת.</p>
+
+    <h2>הזכויות שלכם</h2>
+    <p>אתם רשאים לבקש לעיין במידע שנשמר עליכם, ולבקש לתקן או למחוק מידע שאינו נכון, שלם, ברור או מעודכן. אפשר גם לבקש שנמחק פנייה ששלחתם, ונעשה זאת אלא אם החוק מחייב אותנו לשמור אותה.</p>
+    <p>לבקשה, כתבו אל <a href="mailto:shlomonamati@gmail.com">shlomonamati@gmail.com</a> או התקשרו אל <a href="tel:+972542985027">054-2985027</a>. ייתכן שנבקש פרט מזהה כדי לוודא שהמידע שלכם. אפשר גם לפנות אל הרשות להגנת הפרטיות במשרד המשפטים.</p>
+
+    <h2>שינויים במדיניות</h2>
+    <p>אם נשנה את אופן השימוש במידע, נעדכן את העמוד הזה ואת תאריך העדכון שבראשו.</p>
+  </article>
+</main>
+
+<footer>
+  <div class="footer-logo">נמטייב <span>תכשיטים</span></div>
+  <nav aria-label="קישורי footer">
+    <a href="/#services">שירותים</a>
+    <a href="/#portfolio">עבודות</a>
+    <a href="/#articles">מאמרים</a>
+    <a href="/#contact">צרו קשר</a>
+    <a href="/privacy.html">מדיניות פרטיות</a>
+  </nav>
+  <p class="footer-copy">© 2026 נמטייב תכשיטים · כל הזכויות שמורות · הבורסה, רמת גן · 054-2985027</p>
+</footer>
+
+<script src="/assets/a11y-wa.js" defer></script>
+<script src="/assets/cookie-notice.js" defer></script>
+</body>
+</html>

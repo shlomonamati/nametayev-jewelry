@@ -3,7 +3,7 @@ const { test, expect } = require('@playwright/test');
 const AxeBuilder = require('@axe-core/playwright').default;
 
 const PAGES = ['/', '/articles/diamond-ring-guide.html', '/articles/gold-chain-for-women.html',
-  '/articles/custom-engagement-rings.html', '/articles/choosing-jewelry-designer.html'];
+  '/articles/custom-engagement-rings.html', '/articles/choosing-jewelry-designer.html', '/privacy.html'];
 
 test.beforeEach(async ({ page }) => {
   await page.route(/fonts\.(googleapis|gstatic)\.com|cdnjs\.cloudflare\.com/, r => r.abort());
@@ -39,4 +39,25 @@ test('the footer button reopens the notice', async ({ page }) => {
   await page.locator('.ck-notice').getByRole('button', { name: 'הבנתי' }).click();
   await page.locator('footer [data-cookie-notice]').click();
   await expect(page.locator('.ck-notice')).toBeVisible();
+});
+
+test('privacy policy is linked next to both forms and in every footer, and is accessible', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('#contact-form .privacy-note a[href="/privacy.html"]')).toHaveCount(1);
+  await expect(page.locator('#modal form .privacy-note a[href="/privacy.html"]')).toHaveCount(1);
+  for (const path of PAGES) {
+    await page.goto(path);
+    await expect(page.locator('footer a[href="/privacy.html"]')).toHaveCount(1);
+  }
+  await page.goto('/privacy.html');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('מדיניות פרטיות');
+  const a11y = await new AxeBuilder({ page }).include('.article-wrap').analyze();
+  expect(a11y.violations.map(v => v.id)).toEqual([]);
+});
+
+test('the footer nav stays in the footer and does not cover the main nav', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('#main-nav .logo')).toBeVisible();
+  await page.locator('#main-nav .logo').click({ trial: true });
+  await expect(page.locator('footer nav')).toHaveCSS('position', 'static');
 });
